@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+.medimatch/
+.medimatch-data/
+node_modules/
+.next/
+frontend/next-env.d.ts
+*.tsbuildinfo
+

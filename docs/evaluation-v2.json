@@ -1,0 +1,14 @@
+{
+  "method": "Synthetic regression only. 100 existing vignettes, 150 phrasings of 25 routing concerns, 50 emergency phrasings. Not patient-level clinical accuracy.",
+  "cases": 300,
+  "conditionCases": 240,
+  "specialistAccuracy": 1.0,
+  "top3ConditionAccuracy": 1.0,
+  "urgencyCases": 150,
+  "urgencyAccuracy": 1.0,
+  "emergencyCases": 58,
+  "emergencyRecall": 1.0,
+  "latencyP50Ms": 0.3,
+  "latencyP95Ms": 0.5,
+  "failures": []
+}

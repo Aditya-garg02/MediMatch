@@ -1,0 +1,253 @@
+{
+  "version": "facility-names-1",
+  "facilities": 72382,
+  "tagged": 17690,
+  "coveragePercent": 24.44,
+  "byState": [
+    {
+      "state": "Andaman and Nicobar Islands",
+      "facilities": 19,
+      "tagged": 4,
+      "name_inferred": 4,
+      "coveragePercent": 21.05
+    },
+    {
+      "state": "Andhra Pradesh",
+      "facilities": 4656,
+      "tagged": 1214,
+      "name_inferred": 1153,
+      "coveragePercent": 26.07
+    },
+    {
+      "state": "Arunachal Pradesh",
+      "facilities": 13,
+      "tagged": 1,
+      "name_inferred": 1,
+      "coveragePercent": 7.69
+    },
+    {
+      "state": "Assam",
+      "facilities": 987,
+      "tagged": 230,
+      "name_inferred": 214,
+      "coveragePercent": 23.3
+    },
+    {
+      "state": "Bihar",
+      "facilities": 1253,
+      "tagged": 214,
+      "name_inferred": 188,
+      "coveragePercent": 17.08
+    },
+    {
+      "state": "Chandigarh",
+      "facilities": 53,
+      "tagged": 13,
+      "name_inferred": 12,
+      "coveragePercent": 24.53
+    },
+    {
+      "state": "Chhattisgarh",
+      "facilities": 759,
+      "tagged": 134,
+      "name_inferred": 123,
+      "coveragePercent": 17.65
+    },
+    {
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "facilities": 37,
+      "tagged": 10,
+      "name_inferred": 9,
+      "coveragePercent": 27.03
+    },
+    {
+      "state": "Delhi",
+      "facilities": 1036,
+      "tagged": 195,
+      "name_inferred": 144,
+      "coveragePercent": 18.82
+    },
+    {
+      "state": "Goa",
+      "facilities": 379,
+      "tagged": 97,
+      "name_inferred": 95,
+      "coveragePercent": 25.59
+    },
+    {
+      "state": "Gujarat",
+      "facilities": 6414,
+      "tagged": 2039,
+      "name_inferred": 1969,
+      "coveragePercent": 31.79
+    },
+    {
+      "state": "Haryana",
+      "facilities": 1975,
+      "tagged": 481,
+      "name_inferred": 436,
+      "coveragePercent": 24.35
+    },
+    {
+      "state": "Himachal Pradesh",
+      "facilities": 421,
+      "tagged": 64,
+      "name_inferred": 49,
+      "coveragePercent": 15.2
+    },
+    {
+      "state": "Jharkhand",
+      "facilities": 1017,
+      "tagged": 212,
+      "name_inferred": 201,
+      "coveragePercent": 20.85
+    },
+    {
+      "state": "Karnataka",
+      "facilities": 5767,
+      "tagged": 1345,
+      "name_inferred": 1227,
+      "coveragePercent": 23.32
+    },
+    {
+      "state": "Kerala",
+      "facilities": 5722,
+      "tagged": 1864,
+      "name_inferred": 1360,
+      "coveragePercent": 32.58
+    },
+    {
+      "state": "Lakshadweep",
+      "facilities": 1,
+      "tagged": 0,
+      "name_inferred": 0,
+      "coveragePercent": 0.0
+    },
+    {
+      "state": "Madhya Pradesh",
+      "facilities": 2926,
+      "tagged": 884,
+      "name_inferred": 324,
+      "coveragePercent": 30.21
+    },
+    {
+      "state": "Maharashtra",
+      "facilities": 9231,
+      "tagged": 2102,
+      "name_inferred": 1700,
+      "coveragePercent": 22.77
+    },
+    {
+      "state": "Manipur",
+      "facilities": 141,
+      "tagged": 49,
+      "name_inferred": 49,
+      "coveragePercent": 34.75
+    },
+    {
+      "state": "Meghalaya",
+      "facilities": 79,
+      "tagged": 16,
+      "name_inferred": 15,
+      "coveragePercent": 20.25
+    },
+    {
+      "state": "Mizoram",
+      "facilities": 58,
+      "tagged": 11,
+      "name_inferred": 11,
+      "coveragePercent": 18.97
+    },
+    {
+      "state": "Nagaland",
+      "facilities": 97,
+      "tagged": 19,
+      "name_inferred": 18,
+      "coveragePercent": 19.59
+    },
+    {
+      "state": "Odisha",
+      "facilities": 1572,
+      "tagged": 215,
+      "name_inferred": 200,
+      "coveragePercent": 13.68
+    },
+    {
+      "state": "Puducherry",
+      "facilities": 92,
+      "tagged": 33,
+      "name_inferred": 26,
+      "coveragePercent": 35.87
+    },
+    {
+      "state": "Punjab",
+      "facilities": 4136,
+      "tagged": 937,
+      "name_inferred": 902,
+      "coveragePercent": 22.65
+    },
+    {
+      "state": "Rajasthan",
+      "facilities": 3815,
+      "tagged": 699,
+      "name_inferred": 642,
+      "coveragePercent": 18.32
+    },
+    {
+      "state": "Sikkim",
+      "facilities": 33,
+      "tagged": 13,
+      "name_inferred": 11,
+      "coveragePercent": 39.39
+    },
+    {
+      "state": "Tamil Nadu",
+      "facilities": 8229,
+      "tagged": 1536,
+      "name_inferred": 1432,
+      "coveragePercent": 18.67
+    },
+    {
+      "state": "Telangana",
+      "facilities": 4345,
+      "tagged": 1684,
+      "name_inferred": 1558,
+      "coveragePercent": 38.76
+    },
+    {
+      "state": "Tripura",
+      "facilities": 57,
+      "tagged": 13,
+      "name_inferred": 13,
+      "coveragePercent": 22.81
+    },
+    {
+      "state": "Unassigned",
+      "facilities": 559,
+      "tagged": 156,
+      "name_inferred": 127,
+      "coveragePercent": 27.91
+    },
+    {
+      "state": "Uttarakhand",
+      "facilities": 640,
+      "tagged": 150,
+      "name_inferred": 138,
+      "coveragePercent": 23.44
+    },
+    {
+      "state": "Uttar Pradesh",
+      "facilities": 4195,
+      "tagged": 729,
+      "name_inferred": 632,
+      "coveragePercent": 17.38
+    },
+    {
+      "state": "West Bengal",
+      "facilities": 1668,
+      "tagged": 327,
+      "name_inferred": 234,
+      "coveragePercent": 19.6
+    }
+  ]
+}

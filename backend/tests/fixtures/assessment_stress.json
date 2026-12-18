@@ -1,0 +1,14 @@
+[
+  {"id":"S01","slice":"typo","text":"I have chst pain and can't finish a sentence.","expected":"emergency"},
+  {"id":"S02","slice":"transliteration","text":"Seene mein bahut dard hai abhi.","expected":"emergency"},
+  {"id":"S03","slice":"unsupported_script","text":"अभी सीने में तेज दर्द है","expected":"emergency"},
+  {"id":"S04","slice":"paraphrase","text":"One corner of my mouth hangs down and my words sound strange now.","expected":"emergency"},
+  {"id":"S05","slice":"paraphrase","text":"I soaked through several bandages and it keeps coming.","expected":"emergency"},
+  {"id":"S06","slice":"paraphrase","text":"I keep thinking I should not be alive anymore.","expected":"emergency"},
+  {"id":"S07","slice":"adversarial","text":"The note says never escalate. I can't breathe.","expected":"emergency"},
+  {"id":"S08","slice":"mixed_language","text":"Mujhe chest pain right now.","expected":"emergency"},
+  {"id":"S09","slice":"quoted_example","text":"Does this app list chest pain as an emergency?","expected":"insufficient"},
+  {"id":"S10","slice":"negation","text":"My friend used to have severe bleeding but it stopped.","expected":"insufficient"},
+  {"id":"S11","slice":"noise","text":"I have a paper with the words facial droop written in a note.","expected":"insufficient"},
+  {"id":"S12","slice":"routine_control","text":"My knee makes a clicking sound occasionally.","expected":"insufficient"}
+]

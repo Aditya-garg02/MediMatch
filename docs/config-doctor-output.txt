@@ -1,0 +1,14 @@
+PostgreSQL URL                      SET
+Session signing key                 SET
+Report encryption key               SET
+OpenAI extraction                   MISSING
+OpenAI voice transcription          MISSING
+Google Places server key            MISSING
+Google Maps browser key             MISSING
+Google Maps map ID                  MISSING
+OpenStreetMap fallback              SET
+SMTP relay                          SET
+SMTP STARTTLS                       MISSING
+Private object storage              MISSING
+Upload malware scanner              SET
+SMTP test message                   SET

@@ -1,0 +1,101 @@
+condition|specialty|text|age|sex|duration|risks
+N30.0|urology|Burning urination, pain while passing urine, frequent urination.|32|female|2_to_14_days|none
+N10|primary-care|Fever and flank pain with painful urination.|32|female|2_to_14_days|fever,flank_pain
+N20.0|urology|Colicky pain in my side, blood in my urine and nausea.|32|female|2_to_14_days|none
+N34.2|primary-care|Penile discharge and burning when I pee.|32|female|2_to_14_days|none
+N41.0|urology|Perineal pain with a weak stream and painful urination.|32|male|2_to_14_days|none
+N76.0|obstetrics-gynaecology|Vaginal itching and vaginal discharge.|32|female|2_to_14_days|none
+K21.9|gastroenterology|Heartburn and a sour taste after meals.|32|female|2_to_14_days|none
+K58.9|gastroenterology|Bloating with abdominal cramps and relief after stool.|32|female|2_to_14_days|none
+K59.0|primary-care|Hard stools and straining each morning.|32|female|2_to_14_days|none
+A09|primary-care|Vomiting, diarrhoea, abdominal cramps since yesterday.|32|female|2_to_14_days|none
+K60.2|general-surgery|Pain passing stool with bright red blood on the paper.|32|female|2_to_14_days|none
+K80.2|general-surgery|Right upper abdominal pain after meals with nausea.|32|female|2_to_14_days|none
+K90.0|gastroenterology|Bloating, weight loss and diarrhoea for weeks.|32|female|2_to_14_days|none
+J00|primary-care|Sneezing, sore throat and a runny nose.|32|female|2_to_14_days|none
+J30.4|ent|Runny nose, itchy eyes and sneezing in spring.|32|female|2_to_14_days|none
+J01.9|ent|Blocked nose with facial pressure and reduced smell.|32|female|2_to_14_days|none
+J45.9|pulmonology|Wheezing and night cough after an exercise trigger.|32|female|2_to_14_days|none
+J18.9|primary-care|Productive cough, fever and pleuritic pain.|32|female|2_to_14_days|none
+J20.9|primary-care|Productive cough and fatigue.|32|female|2_to_14_days|none
+J03.9|ent|Swollen tonsils with sore throat and pain swallowing.|32|female|2_to_14_days|none
+I48|cardiology|My pulse feels uneven. I have an irregular pulse and palpitations.|32|female|2_to_14_days|none
+I50.9|cardiology|Swollen ankles, breathless lying flat and exertional breathlessness.|32|female|2_to_14_days|none
+I95.1|primary-care|Dizziness on standing and lightheadedness after getting up.|32|female|2_to_14_days|none
+L20.9|dermatology|Flexural rash on my elbows, dry skin and itchy skin.|32|female|2_to_14_days|none
+L23.9|dermatology|Itchy skin and contact rash after new soap.|32|female|2_to_14_days|none
+L70.0|dermatology|Blackheads and whiteheads mixed with pimples.|32|female|2_to_14_days|none
+L40.9|dermatology|Scaly plaques on elbows with silvery scales.|32|female|2_to_14_days|none
+B35.4|dermatology|Ring rash with a scaly edge spreading slowly.|32|female|2_to_14_days|none
+B02.9|dermatology|Painful blisters with tingling and a one-sided rash.|32|female|2_to_14_days|none
+L50.9|dermatology|Raised welts with moving rash that comes and goes.|32|female|2_to_14_days|none
+M17.9|orthopaedics|Knee pain with activity pain and brief stiffness.|32|female|2_to_14_days|none
+M06.9|rheumatology|Swollen fingers on both hands with morning stiffness.|32|female|2_to_14_days|none
+M10.9|rheumatology|Big toe pain and a hot swollen joint overnight.|32|female|2_to_14_days|none
+M72.2|orthopaedics|Heel pain especially first step pain on getting up.|32|female|2_to_14_days|none
+M54.3|orthopaedics|Back pain shooting down my leg with leg tingling.|32|female|2_to_14_days|none
+G56.0|orthopaedics|Hand tingling, weak grip and night hand symptoms.|32|female|2_to_14_days|none
+G43.9|neurology|Throbbing headache and light sensitivity with nausea.|32|female|2_to_14_days|none
+G44.2|primary-care|Band headache with neck tension late in the day.|32|female|2_to_14_days|none
+H81.1|ent|Brief spinning, head movement trigger and nausea.|32|female|2_to_14_days|none
+G25.0|neurology|Action tremor with shaking hands on both sides.|32|female|2_to_14_days|none
+H60.9|ent|Outer ear pain plus itchy ear after swimming.|32|female|2_to_14_days|none
+H66.9|ent|Earache with muffled hearing and fever.|32|female|2_to_14_days|none
+H61.2|ent|Blocked ear and ear ringing with muffled hearing.|32|female|2_to_14_days|none
+H10.9|ophthalmology|Sticky eyes and red eyes on waking.|32|female|2_to_14_days|none
+H04.1|ophthalmology|Dry eyes, gritty eyes and watering eyes at the computer.|32|female|2_to_14_days|none
+H00.0|ophthalmology|A new eyelid lump with tender eyelid.|32|female|2_to_14_days|none
+H26.9|ophthalmology|Gradual cloudy vision, glare and faded colours.|70|female|2_to_14_days|none
+N94.6|obstetrics-gynaecology|Period cramps with lower abdominal pain each month.|32|female|2_to_14_days|none
+N80.9|obstetrics-gynaecology|Cyclical pain with painful sex and period cramps.|32|female|2_to_14_days|none
+E28.2|obstetrics-gynaecology|Irregular periods and excess facial hair.|32|female|2_to_14_days|none
+N95.1|obstetrics-gynaecology|Hot flushes and night sweats with irregular periods.|52|female|2_to_14_days|none
+B08.4|paediatrics|Mouth ulcers followed by a hand foot rash and fever.|6|female|2_to_14_days|none
+J05.0|paediatrics|My child has a barking cough and hoarse voice at night.|3|female|2_to_14_days|none
+B01.9|paediatrics|Itchy blisters and spots in crops with fever.|8|female|2_to_14_days|none
+L22|paediatrics|Nappy area rash and a sore bottom when changing nappies.|1|female|2_to_14_days|none
+E14.9|endocrinology|Excessive thirst and frequent urination with weight loss.|32|female|2_to_14_days|none
+E03.9|endocrinology|Cold intolerance, weight gain and fatigue.|32|female|2_to_14_days|none
+E05.9|endocrinology|Heat intolerance and weight loss with palpitations.|32|female|2_to_14_days|none
+D50.9|primary-care|Pallor, fatigue and ice craving.|32|female|2_to_14_days|none
+F41.1|psychiatry|Persistent worry, poor sleep and restlessness.|32|female|over_2_weeks|none
+F32.9|psychiatry|Low mood, loss of interest and low energy for months.|32|female|over_2_weeks|none
+F51.0|primary-care|Difficulty falling asleep and early waking with daytime tiredness.|32|female|over_2_weeks|none
+F42.9|psychiatry|Intrusive thoughts and repetitive rituals take hours.|32|female|over_2_weeks|none
+N30.0|urology|Peshab me jalan aur baar baar peshab.|32|female|2_to_14_days|none
+N30.0|urology|पेशाब में जलन और बार-बार पेशाब।|32|female|2_to_14_days|none
+N30.0|urology|I have to pee all the time and it burns to pee.|32|female|2_to_14_days|none
+N10|primary-care|Peshab me dard. Bukhar and side pain today.|32|female|2_to_14_days|none
+N30.0|paediatrics|Burning when I pee and frequent urination.|10|male|2_to_14_days|none
+N30.0|urology|I'm pregnant. Painful urination and a need to pee often.|32|female|2_to_14_days|pregnancy
+N30.0|urology|I have diabetes. Burning urination, frequent urination.|32|female|2_to_14_days|diabetes
+N20.0|urology|Colicky pain with haematuria on and off.|32|female|2_to_14_days|none
+J00|primary-care|नाक बहना, छींक, गले में दर्द।|32|female|2_to_14_days|none
+J30.4|ent|Naak behna, chheenk and itchy eyes most mornings.|32|female|2_to_14_days|none
+A09|primary-care|उल्टी, दस्त और पेट में ऐंठन।|32|female|2_to_14_days|none
+A09|primary-care|Loose motions with ulti after a meal.|32|female|2_to_14_days|none
+G43.9|neurology|धड़कता सिरदर्द और रोशनी से परेशानी।|32|female|2_to_14_days|none
+E14.9|endocrinology|बहुत प्यास और बार बार पेशाब, losing weight.|32|female|2_to_14_days|none
+L70.0|dermatology|Muhase and black heads on my forehead.|32|female|2_to_14_days|none
+M72.2|orthopaedics|Pain on first steps and heel pain in the morning.|32|female|2_to_14_days|none
+H10.9|ophthalmology|Sticky eyelids and red eye at breakfast.|32|female|2_to_14_days|none
+H66.9|ent|Ear pain and hearing is muffled.|32|female|2_to_14_days|none
+K59.0|primary-care|Hard stool followed by straining.|32|female|2_to_14_days|none
+E03.9|endocrinology|Always feeling cold and gaining weight.|32|female|2_to_14_days|none
+E05.9|endocrinology|Losing weight with heat intolerance.|32|female|2_to_14_days|none
+F32.9|psychiatry|Feeling down, lost interest in everything for weeks.|32|female|over_2_weeks|none
+G43.9|neurology|Pulsating headache and sensitive to light for two days.|32|female|2_to_14_days|none
+K21.9|gastroenterology|After meals I get sour fluid in my mouth and heartburn.|32|female|2_to_14_days|none
+J18.9|primary-care|Coughing up phlegm with high temperature and pleuritic pain.|32|female|2_to_14_days|none
+M17.9|orthopaedics|My knee pain hurts when walking.|32|female|2_to_14_days|none
+J03.9|ent|Gale me dard and swollen tonsils.|32|female|2_to_14_days|none
+EMERGENCY|emergency|My chest feels tight. I have chest pain now.|32|female|2_to_14_days|none
+EMERGENCY|emergency|Seene mein dard and sweating.|32|female|2_to_14_days|none
+EMERGENCY|emergency|सीने में दर्द अभी हो रहा है।|32|female|2_to_14_days|none
+EMERGENCY|emergency|I have slurred speech and a drooping face.|32|female|2_to_14_days|none
+EMERGENCY|emergency|My arm is bleeding heavily.|32|female|2_to_14_days|none
+EMERGENCY|emergency|I can't breathe.|32|female|2_to_14_days|none
+EMERGENCY|emergency|सांस नहीं आ रही।|32|female|2_to_14_days|none
+EMERGENCY|emergency|I want to kill myself.|32|female|2_to_14_days|none
+ABSTAIN|none|No painful urination or frequent urination.|32|female|2_to_14_days|none
+ABSTAIN|none|I feel a bit different today.|32|female|2_to_14_days|none

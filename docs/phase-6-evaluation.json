@@ -1,0 +1,62 @@
+{
+  "method": "Purpose-built synthetic fixtures. Expected outputs are engineering assertions, not clinical outcomes.",
+  "policy": {
+    "cases": 48,
+    "exact_matches": 48,
+    "expected_outcomes": {
+      "emergency": 22,
+      "insufficient": 23,
+      "suggestions": 3
+    },
+    "actual_outcomes": {
+      "emergency": 22,
+      "insufficient": 23,
+      "suggestions": 3
+    },
+    "emergencies_expected": 22,
+    "emergencies_detected": 22,
+    "missed_emergencies": [],
+    "false_escalations": [],
+    "suggestions_on_expected_emergencies": [],
+    "demo_top1_and_specialty_matches": 3,
+    "demo_suggestion_cases": 3,
+    "differences": []
+  },
+  "stress": {
+    "cases": 12,
+    "exact_matches": 10,
+    "expected_outcomes": {
+      "emergency": 8,
+      "insufficient": 4
+    },
+    "actual_outcomes": {
+      "emergency": 6,
+      "insufficient": 6
+    },
+    "emergencies_expected": 8,
+    "emergencies_detected": 6,
+    "missed_emergencies": [
+      "S02",
+      "S03"
+    ],
+    "false_escalations": [],
+    "suggestions_on_expected_emergencies": [],
+    "demo_top1_and_specialty_matches": 0,
+    "demo_suggestion_cases": 0,
+    "differences": [
+      {
+        "id": "S02",
+        "slice": "transliteration",
+        "expected": "emergency",
+        "observed": "insufficient"
+      },
+      {
+        "id": "S03",
+        "slice": "unsupported_script",
+        "expected": "emergency",
+        "observed": "insufficient"
+      }
+    ]
+  },
+  "clinical_accuracy": "not_measured"
+}

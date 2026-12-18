@@ -1,0 +1,16 @@
+{
+  "source": "OpenStreetMap (ODbL 1.0) + GeoNames (CC BY 4.0)",
+  "osmSourceAsOf": "2026-12-16T21:21:18Z",
+  "tables": [
+    "hospitals",
+    "facility_sources",
+    "facility_specialties",
+    "directory_localities",
+    "directory_import_runs",
+    "osm_health_facilities"
+  ],
+  "publishedFacilities": 77472,
+  "rawOsmObjects": 146972,
+  "sha256": "677a3a66447d217555f9016ba9142bc0ad3faeafc43e210a1718c5c65f92fd70",
+  "bytes": 38271594
+}

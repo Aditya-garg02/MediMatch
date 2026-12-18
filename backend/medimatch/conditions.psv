@@ -1,0 +1,64 @@
+icd|condition|specialty|group|features|urgency|nhs
+N30.0|Acute cystitis (lower urinary tract infection)|urology|urinary|dysuria,frequency,urgency,suprapubic pain|soon|urinary-tract-infections-utis
+N34.2|Urethritis|primary-care|urinary|dysuria,urethral discharge,urethral irritation|soon|urethritis
+N20.0|Kidney stone|urology|urinary|flank pain,colicky pain,haematuria,nausea|today|kidney-stones
+N41.0|Acute prostatitis|urology|urinary|dysuria,perineal pain,fever,weak stream|today|prostatitis
+N10|Kidney infection|primary-care|urinary|flank pain,fever,dysuria,frequency|today|kidney-infection
+N76.0|Vaginitis|obstetrics-gynaecology|pelvic|vaginal itching,vaginal discharge,dysuria|soon|vaginitis
+K21.9|Acid reflux|gastroenterology|gut|heartburn,sour taste,after meals|routine|heartburn-and-acid-reflux
+K58.9|Irritable bowel syndrome|gastroenterology|gut|abdominal cramps,bloating,relief after stool,alternating stools|routine|irritable-bowel-syndrome-ibs
+K59.0|Constipation|primary-care|gut|hard stools,straining,infrequent stools|routine|constipation
+A09|Gastroenteritis|primary-care|gut|diarrhoea,vomiting,abdominal cramps|soon|diarrhoea-and-vomiting
+K60.2|Anal fissure|general-surgery|gut|pain passing stool,bright red blood,hard stools|soon|anal-fissure
+K80.2|Gallstones|general-surgery|gut|right upper abdominal pain,after meals,nausea|today|gallstones
+K90.0|Coeliac disease|gastroenterology|gut|diarrhoea,bloating,weight loss|soon|coeliac-disease
+J00|Common cold|primary-care|airway|runny nose,sneezing,sore throat|routine|common-cold
+J30.4|Allergic rhinitis|ent|airway|sneezing,itchy eyes,runny nose|routine|allergic-rhinitis
+J01.9|Sinusitis|ent|airway|facial pressure,blocked nose,reduced smell|soon|sinusitis-sinus-infection
+J45.9|Asthma|pulmonology|airway|wheezing,night cough,exercise trigger|soon|asthma
+J18.9|Pneumonia|primary-care|airway|productive cough,fever,pleuritic pain|today|pneumonia
+J20.9|Acute bronchitis|primary-care|airway|productive cough,cough,fatigue|soon|bronchitis
+J03.9|Tonsillitis|ent|airway|sore throat,swollen tonsils,pain swallowing|soon|tonsillitis
+I48|Atrial fibrillation|cardiology|cardiac|irregular pulse,palpitations,dizziness|today|atrial-fibrillation
+I50.9|Heart failure|cardiology|cardiac|swollen ankles,breathless lying flat,exertional breathlessness|today|heart-failure
+I95.1|Postural hypotension|primary-care|cardiac|dizziness on standing,blurred vision,lightheadedness|soon|low-blood-pressure-hypotension
+L20.9|Atopic eczema|dermatology|skin|itchy skin,dry skin,flexural rash|routine|atopic-eczema
+L23.9|Contact dermatitis|dermatology|skin|itchy skin,contact rash,new soap|routine|contact-dermatitis
+L70.0|Acne|dermatology|skin|pimples,blackheads,whiteheads|routine|acne
+L40.9|Psoriasis|dermatology|skin|scaly plaques,silvery scales,elbow rash|routine|psoriasis
+B35.4|Ringworm|dermatology|skin|ring rash,scaly edge,itchy skin|routine|ringworm
+B02.9|Shingles|dermatology|skin|one-sided rash,painful blisters,tingling|today|shingles
+L50.9|Urticaria|dermatology|skin|raised welts,itchy skin,moving rash|soon|hives
+M17.9|Knee osteoarthritis|orthopaedics|joint|knee pain,activity pain,brief stiffness|routine|osteoarthritis
+M06.9|Rheumatoid arthritis|rheumatology|joint|swollen fingers,morning stiffness,symmetric joint pain|soon|rheumatoid-arthritis
+M10.9|Gout|rheumatology|joint|big toe pain,hot swollen joint,sudden joint pain|today|gout
+M72.2|Plantar fasciitis|orthopaedics|joint|heel pain,first step pain,sole pain|routine|plantar-fasciitis
+M54.3|Sciatica|orthopaedics|joint|shooting leg pain,back pain,leg tingling|soon|sciatica
+G56.0|Carpal tunnel syndrome|orthopaedics|joint|hand tingling,night hand symptoms,weak grip|routine|carpal-tunnel-syndrome
+G43.9|Migraine|neurology|neuro|throbbing headache,light sensitivity,nausea|soon|migraine
+G44.2|Tension headache|primary-care|neuro|band headache,both sides headache,neck tension|soon|tension-headaches
+H81.1|Positional vertigo|ent|neuro|brief spinning,head movement trigger,nausea|soon|vertigo
+G25.0|Essential tremor|neurology|neuro|action tremor,shaking hands,both hands|routine|tremor-or-shaking-hands
+H60.9|Otitis externa|ent|ear|itchy ear,ear discharge,outer ear pain|soon|ear-infections
+H66.9|Middle ear infection|ent|ear|earache,fever,muffled hearing|soon|ear-infections
+H61.2|Earwax blockage|ent|ear|blocked ear,muffled hearing,ear ringing|routine|earwax-build-up
+H10.9|Conjunctivitis|ophthalmology|eye|red eye,sticky eyes,gritty eyes|soon|conjunctivitis
+H04.1|Dry eye|ophthalmology|eye|dry eyes,gritty eyes,watering eyes|routine|dry-eyes
+H00.0|Stye|ophthalmology|eye|eyelid lump,tender eyelid,watering eyes|routine|stye
+H26.9|Cataract|ophthalmology|eye|gradual cloudy vision,glare,faded colours|routine|cataracts
+N94.6|Painful periods|obstetrics-gynaecology|pelvic|period cramps,cyclical pain,lower abdominal pain|soon|period-pain
+N80.9|Endometriosis|obstetrics-gynaecology|pelvic|cyclical pain,painful sex,period cramps|soon|endometriosis
+E28.2|Polycystic ovary syndrome|obstetrics-gynaecology|pelvic|irregular periods,excess facial hair,pimples|routine|polycystic-ovary-syndrome-pcos
+N95.1|Menopausal symptoms|obstetrics-gynaecology|pelvic|hot flushes,night sweats,irregular periods|routine|menopause
+B08.4|Hand, foot and mouth disease|paediatrics|child|mouth ulcers,hand foot rash,fever|soon|hand-foot-mouth-disease
+J05.0|Croup|paediatrics|child|barking cough,hoarse voice,night cough|today|croup
+B01.9|Chickenpox|paediatrics|child|itchy blisters,spots in crops,fever|soon|chickenpox
+L22|Nappy rash|paediatrics|child|nappy area rash,sore bottom,diaper irritation|routine|baby/caring-for-a-newborn/nappy-rash
+E14.9|Diabetes mellitus (type requires testing)|endocrinology|metabolic|excessive thirst,frequency,weight loss,fatigue|today|type-2-diabetes
+E03.9|Underactive thyroid|endocrinology|metabolic|cold intolerance,weight gain,fatigue,dry skin|routine|underactive-thyroid-hypothyroidism
+E05.9|Overactive thyroid|endocrinology|metabolic|heat intolerance,weight loss,palpitations,tremor|soon|overactive-thyroid-hyperthyroidism
+D50.9|Iron deficiency anaemia|primary-care|metabolic|pallor,fatigue,exertional breathlessness,ice craving|soon|iron-deficiency-anaemia
+F41.1|Generalised anxiety|psychiatry|mental|persistent worry,restlessness,poor sleep|soon|generalised-anxiety-disorder
+F32.9|Depressive episode|psychiatry|mental|low mood,loss of interest,low energy|soon|mental-health/conditions/depression-in-adults/symptoms
+F51.0|Insomnia|primary-care|mental|difficulty falling asleep,early waking,daytime tiredness|routine|insomnia
+F42.9|Obsessive compulsive disorder|psychiatry|mental|intrusive thoughts,repetitive rituals,compulsive checking|soon|obsessive-compulsive-disorder-ocd

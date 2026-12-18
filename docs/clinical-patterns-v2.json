@@ -1,0 +1,1883 @@
+{
+  "patterns": 103,
+  "languagePhraseVariants": 666,
+  "rows": [
+    {
+      "icd10": "N30.0",
+      "condition": "Acute cystitis (lower urinary tract infection)",
+      "specialty": "urology",
+      "keySymptoms": [
+        "dysuria"
+      ],
+      "supportingSymptoms": [
+        "frequency",
+        "urgency",
+        "suprapubic pain"
+      ],
+      "urgency": "soon",
+      "redFlags": "Fever, pain in the side or back, visible blood, or difficulty passing urine",
+      "typicalTests": "urinalysis; urine culture if indicated; ultrasound if stones or obstruction are suspected",
+      "explanation": "This pattern matches dysuria, frequency, urgency, suprapubic pain. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "N34.2",
+      "condition": "Urethritis",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "dysuria"
+      ],
+      "supportingSymptoms": [
+        "urethral discharge",
+        "urethral irritation"
+      ],
+      "urgency": "soon",
+      "redFlags": "Fever, pain in the side or back, visible blood, or difficulty passing urine",
+      "typicalTests": "urinalysis; urine culture if indicated; ultrasound if stones or obstruction are suspected",
+      "explanation": "This pattern matches dysuria, urethral discharge, urethral irritation. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/urethritis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "N20.0",
+      "condition": "Kidney stone",
+      "specialty": "urology",
+      "keySymptoms": [
+        "flank pain"
+      ],
+      "supportingSymptoms": [
+        "colicky pain",
+        "haematuria",
+        "nausea"
+      ],
+      "urgency": "today",
+      "redFlags": "Fever, pain in the side or back, visible blood, or difficulty passing urine",
+      "typicalTests": "urinalysis; urine culture if indicated; ultrasound if stones or obstruction are suspected",
+      "explanation": "This pattern matches flank pain, colicky pain, haematuria, nausea. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/kidney-stones/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "N41.0",
+      "condition": "Acute prostatitis",
+      "specialty": "urology",
+      "keySymptoms": [
+        "dysuria"
+      ],
+      "supportingSymptoms": [
+        "perineal pain",
+        "fever",
+        "weak stream"
+      ],
+      "urgency": "today",
+      "redFlags": "Fever, pain in the side or back, visible blood, or difficulty passing urine",
+      "typicalTests": "urinalysis; urine culture if indicated; ultrasound if stones or obstruction are suspected",
+      "explanation": "This pattern matches dysuria, perineal pain, fever, weak stream. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/prostatitis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "N10",
+      "condition": "Kidney infection",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "flank pain"
+      ],
+      "supportingSymptoms": [
+        "fever",
+        "dysuria",
+        "frequency"
+      ],
+      "urgency": "today",
+      "redFlags": "Fever, pain in the side or back, visible blood, or difficulty passing urine",
+      "typicalTests": "urinalysis; urine culture if indicated; ultrasound if stones or obstruction are suspected",
+      "explanation": "This pattern matches flank pain, fever, dysuria, frequency. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/kidney-infection/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "N76.0",
+      "condition": "Vaginitis",
+      "specialty": "obstetrics-gynaecology",
+      "keySymptoms": [
+        "vaginal itching"
+      ],
+      "supportingSymptoms": [
+        "vaginal discharge",
+        "dysuria"
+      ],
+      "urgency": "soon",
+      "redFlags": "Pregnancy with pain or bleeding, fainting, or severe pelvic pain",
+      "typicalTests": "pregnancy test if applicable; examination; swabs or ultrasound depending on the findings",
+      "explanation": "This pattern matches vaginal itching, vaginal discharge, dysuria. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/vaginitis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "K21.9",
+      "condition": "Acid reflux",
+      "specialty": "gastroenterology",
+      "keySymptoms": [
+        "heartburn"
+      ],
+      "supportingSymptoms": [
+        "sour taste",
+        "after meals"
+      ],
+      "urgency": "routine",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches heartburn, sour taste, after meals. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "K58.9",
+      "condition": "Irritable bowel syndrome",
+      "specialty": "gastroenterology",
+      "keySymptoms": [
+        "abdominal cramps"
+      ],
+      "supportingSymptoms": [
+        "bloating",
+        "relief after stool",
+        "alternating stools"
+      ],
+      "urgency": "routine",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches abdominal cramps, bloating, relief after stool, alternating stools. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "K59.0",
+      "condition": "Constipation",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "hard stools"
+      ],
+      "supportingSymptoms": [
+        "straining",
+        "infrequent stools"
+      ],
+      "urgency": "routine",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches hard stools, straining, infrequent stools. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/constipation/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "A09",
+      "condition": "Gastroenteritis",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "diarrhoea"
+      ],
+      "supportingSymptoms": [
+        "vomiting",
+        "abdominal cramps"
+      ],
+      "urgency": "soon",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches diarrhoea, vomiting, abdominal cramps. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/diarrhoea-and-vomiting/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "K60.2",
+      "condition": "Anal fissure",
+      "specialty": "general-surgery",
+      "keySymptoms": [
+        "pain passing stool"
+      ],
+      "supportingSymptoms": [
+        "bright red blood",
+        "hard stools"
+      ],
+      "urgency": "soon",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches pain passing stool, bright red blood, hard stools. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/anal-fissure/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "K80.2",
+      "condition": "Gallstones",
+      "specialty": "general-surgery",
+      "keySymptoms": [
+        "right upper abdominal pain"
+      ],
+      "supportingSymptoms": [
+        "after meals",
+        "nausea"
+      ],
+      "urgency": "today",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches right upper abdominal pain, after meals, nausea. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/gallstones/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "K90.0",
+      "condition": "Coeliac disease",
+      "specialty": "gastroenterology",
+      "keySymptoms": [
+        "diarrhoea"
+      ],
+      "supportingSymptoms": [
+        "bloating",
+        "weight loss"
+      ],
+      "urgency": "soon",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches diarrhoea, bloating, weight loss. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/coeliac-disease/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "J00",
+      "condition": "Common cold",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "runny nose"
+      ],
+      "supportingSymptoms": [
+        "sneezing",
+        "sore throat"
+      ],
+      "urgency": "routine",
+      "redFlags": "Breathing difficulty, blue lips, confusion, or rapid worsening",
+      "typicalTests": "chest and throat examination; oxygen level; further tests depending on findings",
+      "explanation": "This pattern matches runny nose, sneezing, sore throat. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/common-cold/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "J30.4",
+      "condition": "Allergic rhinitis",
+      "specialty": "ent",
+      "keySymptoms": [
+        "sneezing"
+      ],
+      "supportingSymptoms": [
+        "itchy eyes",
+        "runny nose"
+      ],
+      "urgency": "routine",
+      "redFlags": "Breathing difficulty, blue lips, confusion, or rapid worsening",
+      "typicalTests": "chest and throat examination; oxygen level; further tests depending on findings",
+      "explanation": "This pattern matches sneezing, itchy eyes, runny nose. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/allergic-rhinitis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "J01.9",
+      "condition": "Sinusitis",
+      "specialty": "ent",
+      "keySymptoms": [
+        "facial pressure"
+      ],
+      "supportingSymptoms": [
+        "blocked nose",
+        "reduced smell"
+      ],
+      "urgency": "soon",
+      "redFlags": "Breathing difficulty, blue lips, confusion, or rapid worsening",
+      "typicalTests": "chest and throat examination; oxygen level; further tests depending on findings",
+      "explanation": "This pattern matches facial pressure, blocked nose, reduced smell. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "J45.9",
+      "condition": "Asthma",
+      "specialty": "pulmonology",
+      "keySymptoms": [
+        "wheezing"
+      ],
+      "supportingSymptoms": [
+        "night cough",
+        "exercise trigger"
+      ],
+      "urgency": "soon",
+      "redFlags": "Breathing difficulty, blue lips, confusion, or rapid worsening",
+      "typicalTests": "chest and throat examination; oxygen level; further tests depending on findings",
+      "explanation": "This pattern matches wheezing, night cough, exercise trigger. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/asthma/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "J18.9",
+      "condition": "Pneumonia",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "productive cough"
+      ],
+      "supportingSymptoms": [
+        "fever",
+        "pleuritic pain"
+      ],
+      "urgency": "today",
+      "redFlags": "Breathing difficulty, blue lips, confusion, or rapid worsening",
+      "typicalTests": "chest and throat examination; oxygen level; further tests depending on findings",
+      "explanation": "This pattern matches productive cough, fever, pleuritic pain. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/pneumonia/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "J20.9",
+      "condition": "Acute bronchitis",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "productive cough"
+      ],
+      "supportingSymptoms": [
+        "cough",
+        "fatigue"
+      ],
+      "urgency": "soon",
+      "redFlags": "Breathing difficulty, blue lips, confusion, or rapid worsening",
+      "typicalTests": "chest and throat examination; oxygen level; further tests depending on findings",
+      "explanation": "This pattern matches productive cough, cough, fatigue. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/bronchitis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "J03.9",
+      "condition": "Tonsillitis",
+      "specialty": "ent",
+      "keySymptoms": [
+        "sore throat"
+      ],
+      "supportingSymptoms": [
+        "swollen tonsils",
+        "pain swallowing"
+      ],
+      "urgency": "soon",
+      "redFlags": "Breathing difficulty, blue lips, confusion, or rapid worsening",
+      "typicalTests": "chest and throat examination; oxygen level; further tests depending on findings",
+      "explanation": "This pattern matches sore throat, swollen tonsils, pain swallowing. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/tonsillitis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "I48",
+      "condition": "Atrial fibrillation",
+      "specialty": "cardiology",
+      "keySymptoms": [
+        "irregular pulse"
+      ],
+      "supportingSymptoms": [
+        "palpitations",
+        "dizziness"
+      ],
+      "urgency": "today",
+      "redFlags": "Chest pain, fainting or difficulty breathing",
+      "typicalTests": "blood pressure, pulse and ECG",
+      "explanation": "This pattern matches irregular pulse, palpitations, dizziness. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/atrial-fibrillation/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "I50.9",
+      "condition": "Heart failure",
+      "specialty": "cardiology",
+      "keySymptoms": [
+        "swollen ankles"
+      ],
+      "supportingSymptoms": [
+        "breathless lying flat",
+        "exertional breathlessness"
+      ],
+      "urgency": "today",
+      "redFlags": "Chest pain, fainting or difficulty breathing",
+      "typicalTests": "blood pressure, pulse and ECG",
+      "explanation": "This pattern matches swollen ankles, breathless lying flat, exertional breathlessness. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/heart-failure/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "I95.1",
+      "condition": "Postural hypotension",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "dizziness on standing"
+      ],
+      "supportingSymptoms": [
+        "blurred vision",
+        "lightheadedness"
+      ],
+      "urgency": "soon",
+      "redFlags": "Chest pain, fainting or difficulty breathing",
+      "typicalTests": "blood pressure, pulse and ECG",
+      "explanation": "This pattern matches dizziness on standing, blurred vision, lightheadedness. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/low-blood-pressure-hypotension/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "L20.9",
+      "condition": "Atopic eczema",
+      "specialty": "dermatology",
+      "keySymptoms": [
+        "itchy skin"
+      ],
+      "supportingSymptoms": [
+        "dry skin",
+        "flexural rash"
+      ],
+      "urgency": "routine",
+      "redFlags": "Rapid spread, fever, blistering near the eye, or swelling of the mouth",
+      "typicalTests": "skin examination; swab or scraping if indicated",
+      "explanation": "This pattern matches itchy skin, dry skin, flexural rash. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/atopic-eczema/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "L23.9",
+      "condition": "Contact dermatitis",
+      "specialty": "dermatology",
+      "keySymptoms": [
+        "itchy skin"
+      ],
+      "supportingSymptoms": [
+        "contact rash",
+        "new soap"
+      ],
+      "urgency": "routine",
+      "redFlags": "Rapid spread, fever, blistering near the eye, or swelling of the mouth",
+      "typicalTests": "skin examination; swab or scraping if indicated",
+      "explanation": "This pattern matches itchy skin, contact rash, new soap. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/contact-dermatitis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "L70.0",
+      "condition": "Acne",
+      "specialty": "dermatology",
+      "keySymptoms": [
+        "pimples"
+      ],
+      "supportingSymptoms": [
+        "blackheads",
+        "whiteheads"
+      ],
+      "urgency": "routine",
+      "redFlags": "Rapid spread, fever, blistering near the eye, or swelling of the mouth",
+      "typicalTests": "skin examination; swab or scraping if indicated",
+      "explanation": "This pattern matches pimples, blackheads, whiteheads. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/acne/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "L40.9",
+      "condition": "Psoriasis",
+      "specialty": "dermatology",
+      "keySymptoms": [
+        "scaly plaques"
+      ],
+      "supportingSymptoms": [
+        "silvery scales",
+        "elbow rash"
+      ],
+      "urgency": "routine",
+      "redFlags": "Rapid spread, fever, blistering near the eye, or swelling of the mouth",
+      "typicalTests": "skin examination; swab or scraping if indicated",
+      "explanation": "This pattern matches scaly plaques, silvery scales, elbow rash. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/psoriasis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "B35.4",
+      "condition": "Ringworm",
+      "specialty": "dermatology",
+      "keySymptoms": [
+        "ring rash"
+      ],
+      "supportingSymptoms": [
+        "scaly edge",
+        "itchy skin"
+      ],
+      "urgency": "routine",
+      "redFlags": "Rapid spread, fever, blistering near the eye, or swelling of the mouth",
+      "typicalTests": "skin examination; swab or scraping if indicated",
+      "explanation": "This pattern matches ring rash, scaly edge, itchy skin. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/ringworm/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "B02.9",
+      "condition": "Shingles",
+      "specialty": "dermatology",
+      "keySymptoms": [
+        "one-sided rash"
+      ],
+      "supportingSymptoms": [
+        "painful blisters",
+        "tingling"
+      ],
+      "urgency": "today",
+      "redFlags": "Rapid spread, fever, blistering near the eye, or swelling of the mouth",
+      "typicalTests": "skin examination; swab or scraping if indicated",
+      "explanation": "This pattern matches one-sided rash, painful blisters, tingling. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/shingles/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "L50.9",
+      "condition": "Urticaria",
+      "specialty": "dermatology",
+      "keySymptoms": [
+        "raised welts"
+      ],
+      "supportingSymptoms": [
+        "itchy skin",
+        "moving rash"
+      ],
+      "urgency": "soon",
+      "redFlags": "Rapid spread, fever, blistering near the eye, or swelling of the mouth",
+      "typicalTests": "skin examination; swab or scraping if indicated",
+      "explanation": "This pattern matches raised welts, itchy skin, moving rash. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/hives/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "M17.9",
+      "condition": "Knee osteoarthritis",
+      "specialty": "orthopaedics",
+      "keySymptoms": [
+        "knee pain"
+      ],
+      "supportingSymptoms": [
+        "activity pain",
+        "brief stiffness"
+      ],
+      "urgency": "routine",
+      "redFlags": "Fever with a hot joint, sudden weakness, or loss of bladder control",
+      "typicalTests": "joint and nerve examination; imaging or blood tests where indicated",
+      "explanation": "This pattern matches knee pain, activity pain, brief stiffness. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/osteoarthritis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "M06.9",
+      "condition": "Rheumatoid arthritis",
+      "specialty": "rheumatology",
+      "keySymptoms": [
+        "swollen fingers"
+      ],
+      "supportingSymptoms": [
+        "morning stiffness",
+        "symmetric joint pain"
+      ],
+      "urgency": "soon",
+      "redFlags": "Fever with a hot joint, sudden weakness, or loss of bladder control",
+      "typicalTests": "joint and nerve examination; imaging or blood tests where indicated",
+      "explanation": "This pattern matches swollen fingers, morning stiffness, symmetric joint pain. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/rheumatoid-arthritis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "M10.9",
+      "condition": "Gout",
+      "specialty": "rheumatology",
+      "keySymptoms": [
+        "big toe pain"
+      ],
+      "supportingSymptoms": [
+        "hot swollen joint",
+        "sudden joint pain"
+      ],
+      "urgency": "today",
+      "redFlags": "Fever with a hot joint, sudden weakness, or loss of bladder control",
+      "typicalTests": "joint and nerve examination; imaging or blood tests where indicated",
+      "explanation": "This pattern matches big toe pain, hot swollen joint, sudden joint pain. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/gout/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "M72.2",
+      "condition": "Plantar fasciitis",
+      "specialty": "orthopaedics",
+      "keySymptoms": [
+        "heel pain"
+      ],
+      "supportingSymptoms": [
+        "first step pain",
+        "sole pain"
+      ],
+      "urgency": "routine",
+      "redFlags": "Fever with a hot joint, sudden weakness, or loss of bladder control",
+      "typicalTests": "joint and nerve examination; imaging or blood tests where indicated",
+      "explanation": "This pattern matches heel pain, first step pain, sole pain. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/plantar-fasciitis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "M54.3",
+      "condition": "Sciatica",
+      "specialty": "orthopaedics",
+      "keySymptoms": [
+        "shooting leg pain"
+      ],
+      "supportingSymptoms": [
+        "back pain",
+        "leg tingling"
+      ],
+      "urgency": "soon",
+      "redFlags": "Fever with a hot joint, sudden weakness, or loss of bladder control",
+      "typicalTests": "joint and nerve examination; imaging or blood tests where indicated",
+      "explanation": "This pattern matches shooting leg pain, back pain, leg tingling. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/sciatica/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "G56.0",
+      "condition": "Carpal tunnel syndrome",
+      "specialty": "orthopaedics",
+      "keySymptoms": [
+        "hand tingling"
+      ],
+      "supportingSymptoms": [
+        "night hand symptoms",
+        "weak grip"
+      ],
+      "urgency": "routine",
+      "redFlags": "Fever with a hot joint, sudden weakness, or loss of bladder control",
+      "typicalTests": "joint and nerve examination; imaging or blood tests where indicated",
+      "explanation": "This pattern matches hand tingling, night hand symptoms, weak grip. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/carpal-tunnel-syndrome/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "G43.9",
+      "condition": "Migraine",
+      "specialty": "neurology",
+      "keySymptoms": [
+        "throbbing headache"
+      ],
+      "supportingSymptoms": [
+        "light sensitivity",
+        "nausea"
+      ],
+      "urgency": "soon",
+      "redFlags": "Sudden severe headache, new weakness, trouble speaking or confusion",
+      "typicalTests": "neurological examination; additional tests guided by onset and findings",
+      "explanation": "This pattern matches throbbing headache, light sensitivity, nausea. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/migraine/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "G44.2",
+      "condition": "Tension headache",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "band headache"
+      ],
+      "supportingSymptoms": [
+        "both sides headache",
+        "neck tension"
+      ],
+      "urgency": "soon",
+      "redFlags": "Sudden severe headache, new weakness, trouble speaking or confusion",
+      "typicalTests": "neurological examination; additional tests guided by onset and findings",
+      "explanation": "This pattern matches band headache, both sides headache, neck tension. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/tension-headaches/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "H81.1",
+      "condition": "Positional vertigo",
+      "specialty": "ent",
+      "keySymptoms": [
+        "brief spinning"
+      ],
+      "supportingSymptoms": [
+        "head movement trigger",
+        "nausea"
+      ],
+      "urgency": "soon",
+      "redFlags": "Sudden severe headache, new weakness, trouble speaking or confusion",
+      "typicalTests": "neurological examination; additional tests guided by onset and findings",
+      "explanation": "This pattern matches brief spinning, head movement trigger, nausea. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/vertigo/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "G25.0",
+      "condition": "Essential tremor",
+      "specialty": "neurology",
+      "keySymptoms": [
+        "action tremor"
+      ],
+      "supportingSymptoms": [
+        "shaking hands",
+        "both hands"
+      ],
+      "urgency": "routine",
+      "redFlags": "Sudden severe headache, new weakness, trouble speaking or confusion",
+      "typicalTests": "neurological examination; additional tests guided by onset and findings",
+      "explanation": "This pattern matches action tremor, shaking hands, both hands. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/tremor-or-shaking-hands/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "H60.9",
+      "condition": "Otitis externa",
+      "specialty": "ent",
+      "keySymptoms": [
+        "itchy ear"
+      ],
+      "supportingSymptoms": [
+        "ear discharge",
+        "outer ear pain"
+      ],
+      "urgency": "soon",
+      "redFlags": "Sudden hearing loss, swelling behind the ear or facial weakness",
+      "typicalTests": "ear examination; hearing assessment if needed",
+      "explanation": "This pattern matches itchy ear, ear discharge, outer ear pain. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/ear-infections/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "H66.9",
+      "condition": "Middle ear infection",
+      "specialty": "ent",
+      "keySymptoms": [
+        "earache"
+      ],
+      "supportingSymptoms": [
+        "fever",
+        "muffled hearing"
+      ],
+      "urgency": "soon",
+      "redFlags": "Sudden hearing loss, swelling behind the ear or facial weakness",
+      "typicalTests": "ear examination; hearing assessment if needed",
+      "explanation": "This pattern matches earache, fever, muffled hearing. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/ear-infections/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "H61.2",
+      "condition": "Earwax blockage",
+      "specialty": "ent",
+      "keySymptoms": [
+        "blocked ear"
+      ],
+      "supportingSymptoms": [
+        "muffled hearing",
+        "ear ringing"
+      ],
+      "urgency": "routine",
+      "redFlags": "Sudden hearing loss, swelling behind the ear or facial weakness",
+      "typicalTests": "ear examination; hearing assessment if needed",
+      "explanation": "This pattern matches blocked ear, muffled hearing, ear ringing. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/earwax-build-up/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "H10.9",
+      "condition": "Conjunctivitis",
+      "specialty": "ophthalmology",
+      "keySymptoms": [
+        "red eye"
+      ],
+      "supportingSymptoms": [
+        "sticky eyes",
+        "gritty eyes"
+      ],
+      "urgency": "soon",
+      "redFlags": "Sudden loss of vision, eye pain or new light sensitivity",
+      "typicalTests": "vision and eye examination",
+      "explanation": "This pattern matches red eye, sticky eyes, gritty eyes. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/conjunctivitis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "H04.1",
+      "condition": "Dry eye",
+      "specialty": "ophthalmology",
+      "keySymptoms": [
+        "dry eyes"
+      ],
+      "supportingSymptoms": [
+        "gritty eyes",
+        "watering eyes"
+      ],
+      "urgency": "routine",
+      "redFlags": "Sudden loss of vision, eye pain or new light sensitivity",
+      "typicalTests": "vision and eye examination",
+      "explanation": "This pattern matches dry eyes, gritty eyes, watering eyes. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/dry-eyes/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "H00.0",
+      "condition": "Stye",
+      "specialty": "ophthalmology",
+      "keySymptoms": [
+        "eyelid lump"
+      ],
+      "supportingSymptoms": [
+        "tender eyelid",
+        "watering eyes"
+      ],
+      "urgency": "routine",
+      "redFlags": "Sudden loss of vision, eye pain or new light sensitivity",
+      "typicalTests": "vision and eye examination",
+      "explanation": "This pattern matches eyelid lump, tender eyelid, watering eyes. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/stye/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "H26.9",
+      "condition": "Cataract",
+      "specialty": "ophthalmology",
+      "keySymptoms": [
+        "gradual cloudy vision"
+      ],
+      "supportingSymptoms": [
+        "glare",
+        "faded colours"
+      ],
+      "urgency": "routine",
+      "redFlags": "Sudden loss of vision, eye pain or new light sensitivity",
+      "typicalTests": "vision and eye examination",
+      "explanation": "This pattern matches gradual cloudy vision, glare, faded colours. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/cataracts/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "N94.6",
+      "condition": "Painful periods",
+      "specialty": "obstetrics-gynaecology",
+      "keySymptoms": [
+        "period cramps"
+      ],
+      "supportingSymptoms": [
+        "cyclical pain",
+        "lower abdominal pain"
+      ],
+      "urgency": "soon",
+      "redFlags": "Pregnancy with pain or bleeding, fainting, or severe pelvic pain",
+      "typicalTests": "pregnancy test if applicable; examination; swabs or ultrasound depending on the findings",
+      "explanation": "This pattern matches period cramps, cyclical pain, lower abdominal pain. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/period-pain/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "N80.9",
+      "condition": "Endometriosis",
+      "specialty": "obstetrics-gynaecology",
+      "keySymptoms": [
+        "cyclical pain"
+      ],
+      "supportingSymptoms": [
+        "painful sex",
+        "period cramps"
+      ],
+      "urgency": "soon",
+      "redFlags": "Pregnancy with pain or bleeding, fainting, or severe pelvic pain",
+      "typicalTests": "pregnancy test if applicable; examination; swabs or ultrasound depending on the findings",
+      "explanation": "This pattern matches cyclical pain, painful sex, period cramps. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/endometriosis/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "E28.2",
+      "condition": "Polycystic ovary syndrome",
+      "specialty": "obstetrics-gynaecology",
+      "keySymptoms": [
+        "irregular periods"
+      ],
+      "supportingSymptoms": [
+        "excess facial hair",
+        "pimples"
+      ],
+      "urgency": "routine",
+      "redFlags": "Pregnancy with pain or bleeding, fainting, or severe pelvic pain",
+      "typicalTests": "pregnancy test if applicable; examination; swabs or ultrasound depending on the findings",
+      "explanation": "This pattern matches irregular periods, excess facial hair, pimples. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/polycystic-ovary-syndrome-pcos/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "N95.1",
+      "condition": "Menopausal symptoms",
+      "specialty": "obstetrics-gynaecology",
+      "keySymptoms": [
+        "hot flushes"
+      ],
+      "supportingSymptoms": [
+        "night sweats",
+        "irregular periods"
+      ],
+      "urgency": "routine",
+      "redFlags": "Pregnancy with pain or bleeding, fainting, or severe pelvic pain",
+      "typicalTests": "pregnancy test if applicable; examination; swabs or ultrasound depending on the findings",
+      "explanation": "This pattern matches hot flushes, night sweats, irregular periods. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/menopause/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "B08.4",
+      "condition": "Hand, foot and mouth disease",
+      "specialty": "paediatrics",
+      "keySymptoms": [
+        "mouth ulcers"
+      ],
+      "supportingSymptoms": [
+        "hand foot rash",
+        "fever"
+      ],
+      "urgency": "soon",
+      "redFlags": "Breathing difficulty, poor responsiveness or signs of dehydration",
+      "typicalTests": "paediatric examination; hydration and breathing assessment",
+      "explanation": "This pattern matches mouth ulcers, hand foot rash, fever. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/hand-foot-mouth-disease/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "J05.0",
+      "condition": "Croup",
+      "specialty": "paediatrics",
+      "keySymptoms": [
+        "barking cough"
+      ],
+      "supportingSymptoms": [
+        "hoarse voice",
+        "night cough"
+      ],
+      "urgency": "today",
+      "redFlags": "Breathing difficulty, poor responsiveness or signs of dehydration",
+      "typicalTests": "paediatric examination; hydration and breathing assessment",
+      "explanation": "This pattern matches barking cough, hoarse voice, night cough. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/croup/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "B01.9",
+      "condition": "Chickenpox",
+      "specialty": "paediatrics",
+      "keySymptoms": [
+        "itchy blisters"
+      ],
+      "supportingSymptoms": [
+        "spots in crops",
+        "fever"
+      ],
+      "urgency": "soon",
+      "redFlags": "Breathing difficulty, poor responsiveness or signs of dehydration",
+      "typicalTests": "paediatric examination; hydration and breathing assessment",
+      "explanation": "This pattern matches itchy blisters, spots in crops, fever. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/chickenpox/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "L22",
+      "condition": "Nappy rash",
+      "specialty": "paediatrics",
+      "keySymptoms": [
+        "nappy area rash"
+      ],
+      "supportingSymptoms": [
+        "sore bottom",
+        "diaper irritation"
+      ],
+      "urgency": "routine",
+      "redFlags": "Breathing difficulty, poor responsiveness or signs of dehydration",
+      "typicalTests": "paediatric examination; hydration and breathing assessment",
+      "explanation": "This pattern matches nappy area rash, sore bottom, diaper irritation. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/baby/caring-for-a-newborn/nappy-rash/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "E14.9",
+      "condition": "Diabetes mellitus (type requires testing)",
+      "specialty": "endocrinology",
+      "keySymptoms": [
+        "excessive thirst"
+      ],
+      "supportingSymptoms": [
+        "frequency",
+        "weight loss",
+        "fatigue"
+      ],
+      "urgency": "today",
+      "redFlags": "Confusion, vomiting, deep breathing or fainting",
+      "typicalTests": "blood tests selected for the suspected cause, such as glucose, thyroid function or blood count",
+      "explanation": "This pattern matches excessive thirst, frequency, weight loss, fatigue. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/type-2-diabetes/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "E03.9",
+      "condition": "Underactive thyroid",
+      "specialty": "endocrinology",
+      "keySymptoms": [
+        "cold intolerance"
+      ],
+      "supportingSymptoms": [
+        "weight gain",
+        "fatigue",
+        "dry skin"
+      ],
+      "urgency": "routine",
+      "redFlags": "Confusion, vomiting, deep breathing or fainting",
+      "typicalTests": "blood tests selected for the suspected cause, such as glucose, thyroid function or blood count",
+      "explanation": "This pattern matches cold intolerance, weight gain, fatigue, dry skin. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "E05.9",
+      "condition": "Overactive thyroid",
+      "specialty": "endocrinology",
+      "keySymptoms": [
+        "heat intolerance"
+      ],
+      "supportingSymptoms": [
+        "weight loss",
+        "palpitations",
+        "tremor"
+      ],
+      "urgency": "soon",
+      "redFlags": "Confusion, vomiting, deep breathing or fainting",
+      "typicalTests": "blood tests selected for the suspected cause, such as glucose, thyroid function or blood count",
+      "explanation": "This pattern matches heat intolerance, weight loss, palpitations, tremor. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "D50.9",
+      "condition": "Iron deficiency anaemia",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "pallor"
+      ],
+      "supportingSymptoms": [
+        "fatigue",
+        "exertional breathlessness",
+        "ice craving"
+      ],
+      "urgency": "soon",
+      "redFlags": "Confusion, vomiting, deep breathing or fainting",
+      "typicalTests": "blood tests selected for the suspected cause, such as glucose, thyroid function or blood count",
+      "explanation": "This pattern matches pallor, fatigue, exertional breathlessness, ice craving. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "F41.1",
+      "condition": "Generalised anxiety",
+      "specialty": "psychiatry",
+      "keySymptoms": [
+        "persistent worry"
+      ],
+      "supportingSymptoms": [
+        "restlessness",
+        "poor sleep"
+      ],
+      "urgency": "soon",
+      "redFlags": "Thoughts of self-harm or immediate danger",
+      "typicalTests": "clinical interview covering mood, sleep, function and safety",
+      "explanation": "This pattern matches persistent worry, restlessness, poor sleep. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/generalised-anxiety-disorder/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "F32.9",
+      "condition": "Depressive episode",
+      "specialty": "psychiatry",
+      "keySymptoms": [
+        "low mood"
+      ],
+      "supportingSymptoms": [
+        "loss of interest",
+        "low energy"
+      ],
+      "urgency": "soon",
+      "redFlags": "Thoughts of self-harm or immediate danger",
+      "typicalTests": "clinical interview covering mood, sleep, function and safety",
+      "explanation": "This pattern matches low mood, loss of interest, low energy. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/mental-health/conditions/depression-in-adults/symptoms/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "F51.0",
+      "condition": "Insomnia",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "difficulty falling asleep"
+      ],
+      "supportingSymptoms": [
+        "early waking",
+        "daytime tiredness"
+      ],
+      "urgency": "routine",
+      "redFlags": "Thoughts of self-harm or immediate danger",
+      "typicalTests": "clinical interview covering mood, sleep, function and safety",
+      "explanation": "This pattern matches difficulty falling asleep, early waking, daytime tiredness. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/insomnia/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "F42.9",
+      "condition": "Obsessive compulsive disorder",
+      "specialty": "psychiatry",
+      "keySymptoms": [
+        "intrusive thoughts"
+      ],
+      "supportingSymptoms": [
+        "repetitive rituals",
+        "compulsive checking"
+      ],
+      "urgency": "soon",
+      "redFlags": "Thoughts of self-harm or immediate danger",
+      "typicalTests": "clinical interview covering mood, sleep, function and safety",
+      "explanation": "This pattern matches intrusive thoughts, repetitive rituals, compulsive checking. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://www.nhs.uk/conditions/obsessive-compulsive-disorder-ocd/",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "H52.7",
+      "condition": "Refractive error or focusing difficulty",
+      "specialty": "ophthalmology",
+      "keySymptoms": [
+        "blurred vision"
+      ],
+      "supportingSymptoms": [
+        "eye strain",
+        "distance blur"
+      ],
+      "urgency": "soon",
+      "redFlags": "Sudden loss of vision, eye pain or new light sensitivity",
+      "typicalTests": "vision and eye examination",
+      "explanation": "This pattern matches blurred vision, eye strain, distance blur. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/refractiveerrors.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "M54.5",
+      "condition": "Mechanical lower back pain",
+      "specialty": "orthopaedics",
+      "keySymptoms": [
+        "back pain"
+      ],
+      "supportingSymptoms": [
+        "movement pain",
+        "muscle tightness"
+      ],
+      "urgency": "routine",
+      "redFlags": "Fever with a hot joint, sudden weakness, or loss of bladder control",
+      "typicalTests": "joint and nerve examination; imaging or blood tests where indicated",
+      "explanation": "This pattern matches back pain, movement pain, muscle tightness. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/backpain.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "M25.5",
+      "condition": "Joint pain requiring examination",
+      "specialty": "orthopaedics",
+      "keySymptoms": [
+        "joint stiffness"
+      ],
+      "supportingSymptoms": [
+        "joint pain",
+        "movement pain"
+      ],
+      "urgency": "soon",
+      "redFlags": "Fever with a hot joint, sudden weakness, or loss of bladder control",
+      "typicalTests": "joint and nerve examination; imaging or blood tests where indicated",
+      "explanation": "This pattern matches joint stiffness, joint pain, movement pain. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/jointdisorders.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "T14.3",
+      "condition": "Sprain or strain after injury",
+      "specialty": "orthopaedics",
+      "keySymptoms": [
+        "sports injury"
+      ],
+      "supportingSymptoms": [
+        "local swelling",
+        "movement pain"
+      ],
+      "urgency": "soon",
+      "redFlags": "Fever with a hot joint, sudden weakness, or loss of bladder control",
+      "typicalTests": "joint and nerve examination; imaging or blood tests where indicated",
+      "explanation": "This pattern matches sports injury, local swelling, movement pain. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/sprainsandstrains.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "L30.9",
+      "condition": "Dermatitis or skin irritation",
+      "specialty": "dermatology",
+      "keySymptoms": [
+        "skin rash"
+      ],
+      "supportingSymptoms": [
+        "itchy skin",
+        "dry skin"
+      ],
+      "urgency": "soon",
+      "redFlags": "Rapid spread, fever, blistering near the eye, or swelling of the mouth",
+      "typicalTests": "skin examination; swab or scraping if indicated",
+      "explanation": "This pattern matches skin rash, itchy skin, dry skin. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/rashes.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "K02.9",
+      "condition": "Dental decay",
+      "specialty": "dentistry",
+      "keySymptoms": [
+        "toothache"
+      ],
+      "supportingSymptoms": [
+        "sweet sensitivity",
+        "tooth hole"
+      ],
+      "urgency": "soon",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches toothache, sweet sensitivity, tooth hole. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/toothdecay.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "K04.7",
+      "condition": "Dental abscess",
+      "specialty": "dentistry",
+      "keySymptoms": [
+        "gum swelling"
+      ],
+      "supportingSymptoms": [
+        "toothache",
+        "bad taste"
+      ],
+      "urgency": "today",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches gum swelling, toothache, bad taste. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/toothdisorders.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "K05.1",
+      "condition": "Gum inflammation",
+      "specialty": "dentistry",
+      "keySymptoms": [
+        "bleeding gums"
+      ],
+      "supportingSymptoms": [
+        "red gums",
+        "bad breath"
+      ],
+      "urgency": "soon",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches bleeding gums, red gums, bad breath. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/gumdisease.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "B54",
+      "condition": "Malaria to exclude after exposure",
+      "specialty": "infectious-diseases",
+      "keySymptoms": [
+        "fever"
+      ],
+      "supportingSymptoms": [
+        "chills",
+        "sweating",
+        "travel malaria"
+      ],
+      "urgency": "today",
+      "redFlags": "Confusion, vomiting, deep breathing or fainting",
+      "typicalTests": "blood tests selected for the suspected cause, such as glucose, thyroid function or blood count",
+      "explanation": "This pattern matches fever, chills, sweating, travel malaria. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/malaria.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "A90",
+      "condition": "Dengue to exclude after mosquito exposure",
+      "specialty": "infectious-diseases",
+      "keySymptoms": [
+        "fever"
+      ],
+      "supportingSymptoms": [
+        "body aches",
+        "behind eye pain",
+        "mosquito exposure"
+      ],
+      "urgency": "today",
+      "redFlags": "Confusion, vomiting, deep breathing or fainting",
+      "typicalTests": "blood tests selected for the suspected cause, such as glucose, thyroid function or blood count",
+      "explanation": "This pattern matches fever, body aches, behind eye pain, mosquito exposure. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/dengue.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "A01.0",
+      "condition": "Typhoid fever to exclude after exposure",
+      "specialty": "infectious-diseases",
+      "keySymptoms": [
+        "persistent fever"
+      ],
+      "supportingSymptoms": [
+        "abdominal pain",
+        "unsafe water",
+        "headache"
+      ],
+      "urgency": "today",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches persistent fever, abdominal pain, unsafe water, headache. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/salmonellainfections.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "A15.9",
+      "condition": "Pulmonary tuberculosis to exclude",
+      "specialty": "pulmonology",
+      "keySymptoms": [
+        "persistent cough"
+      ],
+      "supportingSymptoms": [
+        "night sweats",
+        "weight loss",
+        "tb contact"
+      ],
+      "urgency": "today",
+      "redFlags": "Breathing difficulty, blue lips, confusion, or rapid worsening",
+      "typicalTests": "chest and throat examination; oxygen level; further tests depending on findings",
+      "explanation": "This pattern matches persistent cough, night sweats, weight loss, tb contact. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/tuberculosis.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "B15.9",
+      "condition": "Hepatitis A to exclude",
+      "specialty": "gastroenterology",
+      "keySymptoms": [
+        "yellow eyes"
+      ],
+      "supportingSymptoms": [
+        "dark urine",
+        "loss of appetite",
+        "unsafe water"
+      ],
+      "urgency": "today",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches yellow eyes, dark urine, loss of appetite, unsafe water. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/hepatitisa.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "B17.2",
+      "condition": "Hepatitis E to exclude",
+      "specialty": "gastroenterology",
+      "keySymptoms": [
+        "yellow eyes"
+      ],
+      "supportingSymptoms": [
+        "dark urine",
+        "unsafe water",
+        "nausea"
+      ],
+      "urgency": "today",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches yellow eyes, dark urine, unsafe water, nausea. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/hepatitis.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "B86",
+      "condition": "Scabies",
+      "specialty": "dermatology",
+      "keySymptoms": [
+        "night itch"
+      ],
+      "supportingSymptoms": [
+        "itchy skin",
+        "household itch",
+        "finger rash"
+      ],
+      "urgency": "soon",
+      "redFlags": "Rapid spread, fever, blistering near the eye, or swelling of the mouth",
+      "typicalTests": "skin examination; swab or scraping if indicated",
+      "explanation": "This pattern matches night itch, itchy skin, household itch, finger rash. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/scabies.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "B35.3",
+      "condition": "Athlete's foot",
+      "specialty": "dermatology",
+      "keySymptoms": [
+        "toe web itch"
+      ],
+      "supportingSymptoms": [
+        "peeling feet",
+        "itchy skin"
+      ],
+      "urgency": "routine",
+      "redFlags": "Rapid spread, fever, blistering near the eye, or swelling of the mouth",
+      "typicalTests": "skin examination; swab or scraping if indicated",
+      "explanation": "This pattern matches toe web itch, peeling feet, itchy skin. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/athletesfoot.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "B37.0",
+      "condition": "Oral thrush",
+      "specialty": "dentistry",
+      "keySymptoms": [
+        "white mouth patches"
+      ],
+      "supportingSymptoms": [
+        "sore mouth",
+        "altered taste"
+      ],
+      "urgency": "soon",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches white mouth patches, sore mouth, altered taste. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/yeastinfections.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "B37.3",
+      "condition": "Vaginal thrush",
+      "specialty": "obstetrics-gynaecology",
+      "keySymptoms": [
+        "vaginal itching"
+      ],
+      "supportingSymptoms": [
+        "thick white discharge",
+        "soreness"
+      ],
+      "urgency": "soon",
+      "redFlags": "Pregnancy with pain or bleeding, fainting, or severe pelvic pain",
+      "typicalTests": "pregnancy test if applicable; examination; swabs or ultrasound depending on the findings",
+      "explanation": "This pattern matches vaginal itching, thick white discharge, soreness. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/yeastinfections.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "N39.3",
+      "condition": "Stress urinary incontinence",
+      "specialty": "urology",
+      "keySymptoms": [
+        "leaks with coughing"
+      ],
+      "supportingSymptoms": [
+        "urine leakage",
+        "pelvic weakness"
+      ],
+      "urgency": "routine",
+      "redFlags": "Fever, pain in the side or back, visible blood, or difficulty passing urine",
+      "typicalTests": "urinalysis; urine culture if indicated; ultrasound if stones or obstruction are suspected",
+      "explanation": "This pattern matches leaks with coughing, urine leakage, pelvic weakness. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/urinaryincontinence.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "N40",
+      "condition": "Benign prostate enlargement",
+      "specialty": "urology",
+      "keySymptoms": [
+        "weak stream"
+      ],
+      "supportingSymptoms": [
+        "hesitancy",
+        "night urination",
+        "incomplete emptying"
+      ],
+      "urgency": "soon",
+      "redFlags": "Fever, pain in the side or back, visible blood, or difficulty passing urine",
+      "typicalTests": "urinalysis; urine culture if indicated; ultrasound if stones or obstruction are suspected",
+      "explanation": "This pattern matches weak stream, hesitancy, night urination, incomplete emptying. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/enlargedprostatebph.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "N18.9",
+      "condition": "Reduced kidney function requiring testing",
+      "specialty": "nephrology",
+      "keySymptoms": [
+        "swollen ankles"
+      ],
+      "supportingSymptoms": [
+        "foamy urine",
+        "fatigue",
+        "reduced urine"
+      ],
+      "urgency": "soon",
+      "redFlags": "Confusion, vomiting, deep breathing or fainting",
+      "typicalTests": "blood tests selected for the suspected cause, such as glucose, thyroid function or blood count",
+      "explanation": "This pattern matches swollen ankles, foamy urine, fatigue, reduced urine. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/kidneydiseases.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "D64.9",
+      "condition": "Anaemia requiring a blood count",
+      "specialty": "haematology",
+      "keySymptoms": [
+        "pallor"
+      ],
+      "supportingSymptoms": [
+        "fatigue",
+        "dizziness",
+        "exertional breathlessness"
+      ],
+      "urgency": "soon",
+      "redFlags": "Confusion, vomiting, deep breathing or fainting",
+      "typicalTests": "blood tests selected for the suspected cause, such as glucose, thyroid function or blood count",
+      "explanation": "This pattern matches pallor, fatigue, dizziness, exertional breathlessness. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/anemia.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "E53.8",
+      "condition": "Vitamin B12 deficiency",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "tingling feet"
+      ],
+      "supportingSymptoms": [
+        "sore tongue",
+        "fatigue",
+        "pallor"
+      ],
+      "urgency": "soon",
+      "redFlags": "Confusion, vomiting, deep breathing or fainting",
+      "typicalTests": "blood tests selected for the suspected cause, such as glucose, thyroid function or blood count",
+      "explanation": "This pattern matches tingling feet, sore tongue, fatigue, pallor. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/bvitamins.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "E55.9",
+      "condition": "Vitamin D deficiency to consider",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "diffuse bone pain"
+      ],
+      "supportingSymptoms": [
+        "muscle weakness",
+        "low sunlight"
+      ],
+      "urgency": "routine",
+      "redFlags": "Confusion, vomiting, deep breathing or fainting",
+      "typicalTests": "blood tests selected for the suspected cause, such as glucose, thyroid function or blood count",
+      "explanation": "This pattern matches diffuse bone pain, muscle weakness, low sunlight. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/vitaminddeficiency.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "E86",
+      "condition": "Dehydration",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "dry mouth"
+      ],
+      "supportingSymptoms": [
+        "dark urine",
+        "dizziness",
+        "reduced urine"
+      ],
+      "urgency": "soon",
+      "redFlags": "Confusion, vomiting, deep breathing or fainting",
+      "typicalTests": "blood tests selected for the suspected cause, such as glucose, thyroid function or blood count",
+      "explanation": "This pattern matches dry mouth, dark urine, dizziness, reduced urine. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/dehydration.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "M77.1",
+      "condition": "Tennis elbow",
+      "specialty": "orthopaedics",
+      "keySymptoms": [
+        "outer elbow pain"
+      ],
+      "supportingSymptoms": [
+        "grip pain",
+        "overuse"
+      ],
+      "urgency": "routine",
+      "redFlags": "Fever with a hot joint, sudden weakness, or loss of bladder control",
+      "typicalTests": "joint and nerve examination; imaging or blood tests where indicated",
+      "explanation": "This pattern matches outer elbow pain, grip pain, overuse. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/elbowinjuriesanddisorders.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "M75.1",
+      "condition": "Rotator cuff related shoulder pain",
+      "specialty": "orthopaedics",
+      "keySymptoms": [
+        "shoulder pain"
+      ],
+      "supportingSymptoms": [
+        "overhead pain",
+        "night shoulder pain"
+      ],
+      "urgency": "soon",
+      "redFlags": "Fever with a hot joint, sudden weakness, or loss of bladder control",
+      "typicalTests": "joint and nerve examination; imaging or blood tests where indicated",
+      "explanation": "This pattern matches shoulder pain, overhead pain, night shoulder pain. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/shoulderinjuriesanddisorders.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "M79.1",
+      "condition": "Muscle pain or strain",
+      "specialty": "physiotherapy",
+      "keySymptoms": [
+        "muscle tightness"
+      ],
+      "supportingSymptoms": [
+        "movement pain",
+        "overuse"
+      ],
+      "urgency": "routine",
+      "redFlags": "Fever with a hot joint, sudden weakness, or loss of bladder control",
+      "typicalTests": "joint and nerve examination; imaging or blood tests where indicated",
+      "explanation": "This pattern matches muscle tightness, movement pain, overuse. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/muscledisorders.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "M54.2",
+      "condition": "Neck pain or mechanical strain",
+      "specialty": "physiotherapy",
+      "keySymptoms": [
+        "neck pain"
+      ],
+      "supportingSymptoms": [
+        "neck stiffness",
+        "desk work"
+      ],
+      "urgency": "routine",
+      "redFlags": "Fever with a hot joint, sudden weakness, or loss of bladder control",
+      "typicalTests": "joint and nerve examination; imaging or blood tests where indicated",
+      "explanation": "This pattern matches neck pain, neck stiffness, desk work. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/neckinjuriesanddisorders.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "H01.0",
+      "condition": "Blepharitis",
+      "specialty": "ophthalmology",
+      "keySymptoms": [
+        "crusty eyelids"
+      ],
+      "supportingSymptoms": [
+        "itchy eyelids",
+        "red eye"
+      ],
+      "urgency": "soon",
+      "redFlags": "Sudden loss of vision, eye pain or new light sensitivity",
+      "typicalTests": "vision and eye examination",
+      "explanation": "This pattern matches crusty eyelids, itchy eyelids, red eye. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/eyeliddisorders.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "H60.4",
+      "condition": "Outer ear blockage requiring examination",
+      "specialty": "ent",
+      "keySymptoms": [
+        "blocked ear"
+      ],
+      "supportingSymptoms": [
+        "ear discharge",
+        "hearing loss"
+      ],
+      "urgency": "soon",
+      "redFlags": "Sudden hearing loss, swelling behind the ear or facial weakness",
+      "typicalTests": "ear examination; hearing assessment if needed",
+      "explanation": "This pattern matches blocked ear, ear discharge, hearing loss. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/eardisorders.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "H93.1",
+      "condition": "Tinnitus",
+      "specialty": "ent",
+      "keySymptoms": [
+        "ear ringing"
+      ],
+      "supportingSymptoms": [
+        "buzzing ear",
+        "hearing difficulty"
+      ],
+      "urgency": "routine",
+      "redFlags": "Sudden hearing loss, swelling behind the ear or facial weakness",
+      "typicalTests": "ear examination; hearing assessment if needed",
+      "explanation": "This pattern matches ear ringing, buzzing ear, hearing difficulty. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/tinnitus.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "J04.0",
+      "condition": "Laryngitis",
+      "specialty": "ent",
+      "keySymptoms": [
+        "hoarse voice"
+      ],
+      "supportingSymptoms": [
+        "sore throat",
+        "dry cough"
+      ],
+      "urgency": "routine",
+      "redFlags": "Breathing difficulty, blue lips, confusion, or rapid worsening",
+      "typicalTests": "chest and throat examination; oxygen level; further tests depending on findings",
+      "explanation": "This pattern matches hoarse voice, sore throat, dry cough. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/voicedisorders.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "J11.1",
+      "condition": "Influenza-like illness",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "fever"
+      ],
+      "supportingSymptoms": [
+        "body aches",
+        "dry cough",
+        "fatigue"
+      ],
+      "urgency": "soon",
+      "redFlags": "Breathing difficulty, blue lips, confusion, or rapid worsening",
+      "typicalTests": "chest and throat examination; oxygen level; further tests depending on findings",
+      "explanation": "This pattern matches fever, body aches, dry cough, fatigue. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/flu.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "U07.1",
+      "condition": "COVID-19 to consider with testing",
+      "specialty": "primary-care",
+      "keySymptoms": [
+        "dry cough"
+      ],
+      "supportingSymptoms": [
+        "fever",
+        "loss of smell",
+        "exposure covid"
+      ],
+      "urgency": "soon",
+      "redFlags": "Breathing difficulty, blue lips, confusion, or rapid worsening",
+      "typicalTests": "chest and throat examination; oxygen level; further tests depending on findings",
+      "explanation": "This pattern matches dry cough, fever, loss of smell, exposure covid. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/covid19coronavirusdisease2019.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "K29.7",
+      "condition": "Gastritis or stomach irritation",
+      "specialty": "gastroenterology",
+      "keySymptoms": [
+        "upper abdominal burning"
+      ],
+      "supportingSymptoms": [
+        "nausea",
+        "after meals"
+      ],
+      "urgency": "soon",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches upper abdominal burning, nausea, after meals. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/stomachdisorders.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "K64.9",
+      "condition": "Haemorrhoids",
+      "specialty": "general-surgery",
+      "keySymptoms": [
+        "anal lump"
+      ],
+      "supportingSymptoms": [
+        "bright red blood",
+        "anal itch"
+      ],
+      "urgency": "soon",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches anal lump, bright red blood, anal itch. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/hemorrhoids.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "K12.0",
+      "condition": "Mouth ulcers",
+      "specialty": "dentistry",
+      "keySymptoms": [
+        "mouth ulcers"
+      ],
+      "supportingSymptoms": [
+        "sore mouth",
+        "round mouth sore"
+      ],
+      "urgency": "routine",
+      "redFlags": "Severe pain, persistent vomiting, dehydration, black stools or significant bleeding",
+      "typicalTests": "abdominal examination; stool or blood tests if indicated",
+      "explanation": "This pattern matches mouth ulcers, sore mouth, round mouth sore. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/mouthdisorders.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "F40.1",
+      "condition": "Social anxiety",
+      "specialty": "psychiatry",
+      "keySymptoms": [
+        "fear social situations"
+      ],
+      "supportingSymptoms": [
+        "avoid social situations",
+        "persistent worry"
+      ],
+      "urgency": "soon",
+      "redFlags": "Thoughts of self-harm or immediate danger",
+      "typicalTests": "clinical interview covering mood, sleep, function and safety",
+      "explanation": "This pattern matches fear social situations, avoid social situations, persistent worry. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/anxiety.html",
+      "requiresClinicalReview": true
+    },
+    {
+      "icd10": "F43.1",
+      "condition": "Post-traumatic stress symptoms",
+      "specialty": "psychiatry",
+      "keySymptoms": [
+        "flashbacks"
+      ],
+      "supportingSymptoms": [
+        "nightmares",
+        "trauma reminder"
+      ],
+      "urgency": "soon",
+      "redFlags": "Thoughts of self-harm or immediate danger",
+      "typicalTests": "clinical interview covering mood, sleep, function and safety",
+      "explanation": "This pattern matches flashbacks, nightmares, trauma reminder. A clinician should distinguish the possible causes.",
+      "sourceUrl": "https://medlineplus.gov/posttraumaticstressdisorder.html",
+      "requiresClinicalReview": true
+    }
+  ]
+}

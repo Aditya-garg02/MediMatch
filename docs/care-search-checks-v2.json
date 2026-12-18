@@ -1,0 +1,503 @@
+[
+  {
+    "city": "Yamunanagar",
+    "specialty": "ophthalmology",
+    "within25km": 7,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Smt. Shanti Devi Kalra Eye and Maternity Hospital",
+      "Dr. Puran Chand Memorial Dental and Eye Hospital",
+      "R.R Free Seva Hospital Eye Hospital"
+    ]
+  },
+  {
+    "city": "Yamunanagar",
+    "specialty": "orthopaedics",
+    "within25km": 0,
+    "countCapped": false,
+    "effectiveRadiusKm": 50,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": "Source coverage is partial. Specialty tags may come from facility names. Confirm departments with the facility.",
+    "sampleNames": []
+  },
+  {
+    "city": "Yamunanagar",
+    "specialty": "physiotherapy",
+    "within25km": 0,
+    "countCapped": false,
+    "effectiveRadiusKm": 50,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": "Source coverage is partial. Specialty tags may come from facility names. Confirm departments with the facility.",
+    "sampleNames": []
+  },
+  {
+    "city": "Yamunanagar",
+    "specialty": "dentistry",
+    "within25km": 1,
+    "countCapped": false,
+    "effectiveRadiusKm": 50,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": "Source coverage is partial. Specialty tags may come from facility names. Confirm departments with the facility.",
+    "sampleNames": [
+      "Dr. Puran Chand Memorial Dental and Eye Hospital"
+    ]
+  },
+  {
+    "city": "Yamunanagar",
+    "specialty": "obstetrics-gynaecology",
+    "within25km": 7,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Mago Maternity and Children Hospital",
+      "Smt. Shanti Devi Kalra Eye and Maternity Hospital",
+      "Mittal Maternity and Super-specialty Hospital , Yamunanagar"
+    ]
+  },
+  {
+    "city": "Yamunanagar",
+    "specialty": "urology",
+    "within25km": 1,
+    "countCapped": false,
+    "effectiveRadiusKm": 50,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": "Source coverage is partial. Specialty tags may come from facility names. Confirm departments with the facility.",
+    "sampleNames": [
+      "N.K. Urology Centre And Stone Clinic"
+    ]
+  },
+  {
+    "city": "Yamunanagar",
+    "specialty": "paediatrics",
+    "within25km": 3,
+    "countCapped": false,
+    "effectiveRadiusKm": 50,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": "Source coverage is partial. Specialty tags may come from facility names. Confirm departments with the facility.",
+    "sampleNames": [
+      "Mago Maternity and Children Hospital",
+      "Madan Memorial Children Hospital",
+      "Deswal Hospital Childrens and Maternity Centre"
+    ]
+  },
+  {
+    "city": "Delhi",
+    "specialty": "ophthalmology",
+    "within25km": 24,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Dr. Shroff Charity Eye Hospital",
+      "Navjoyti Eye Centre",
+      "Neera Eye Centre"
+    ]
+  },
+  {
+    "city": "Delhi",
+    "specialty": "orthopaedics",
+    "within25km": 8,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Delhi Institute Of Trauma and Orthopaedics",
+      "Apollo Diagnostica Bones & Joints Clinic",
+      "Dr. Ram Manohar Lohia Hospital"
+    ]
+  },
+  {
+    "city": "Delhi",
+    "specialty": "physiotherapy",
+    "within25km": 0,
+    "countCapped": false,
+    "effectiveRadiusKm": 50,
+    "coverage": "partial",
+    "outcome": "no_filter_matches",
+    "explanation": "Source coverage is partial. Specialty tags may come from facility names. Confirm departments with the facility.",
+    "sampleNames": []
+  },
+  {
+    "city": "Delhi",
+    "specialty": "dentistry",
+    "within25km": 7,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Maulana Azad Institute of Dental Sciences",
+      "Dr. Ram Manohar Lohia Hospital",
+      "Surat Dental and Skin Care"
+    ]
+  },
+  {
+    "city": "Delhi",
+    "specialty": "obstetrics-gynaecology",
+    "within25km": 26,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Free Maternity & Child Welfare Centeri",
+      "Mrs. Girdhar Lal Maternity Hospital",
+      "Dr. Ram Manohar Lohia Hospital"
+    ]
+  },
+  {
+    "city": "Delhi",
+    "specialty": "urology",
+    "within25km": 5,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Dr. Ram Manohar Lohia Hospital",
+      "Northex Stone Clinic",
+      "Tirupati Stone Hospital"
+    ]
+  },
+  {
+    "city": "Delhi",
+    "specialty": "paediatrics",
+    "within25km": 13,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Free Maternity & Child Welfare Centeri",
+      "Kalawati Saran Children's Hospital",
+      "Dr. Ram Manohar Lohia Hospital"
+    ]
+  },
+  {
+    "city": "Jaipur",
+    "specialty": "ophthalmology",
+    "within25km": 25,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Sant Ram Memorial Tandon Eye Centre",
+      "Dr Agarwals Eye Hospital",
+      "Anand Eye Hospital"
+    ]
+  },
+  {
+    "city": "Jaipur",
+    "specialty": "orthopaedics",
+    "within25km": 14,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Diwakar Orthopedic and General Hospital",
+      "Dr.Chauhan Orthopadic centre",
+      "Pink City Fracture & General Hospital"
+    ]
+  },
+  {
+    "city": "Jaipur",
+    "specialty": "physiotherapy",
+    "within25km": 4,
+    "countCapped": false,
+    "effectiveRadiusKm": 50,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": "Source coverage is partial. Specialty tags may come from facility names. Confirm departments with the facility.",
+    "sampleNames": [
+      "Physio Healer",
+      "Jain Physiotherapy Clinic",
+      "Dr. Payal Physiotherapy Clinic"
+    ]
+  },
+  {
+    "city": "Jaipur",
+    "specialty": "dentistry",
+    "within25km": 9,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Jaipur Dental Hospital",
+      "Government Dental College and Hospital, Jaipur",
+      "Rajdhani Dental & General Clinic"
+    ]
+  },
+  {
+    "city": "Jaipur",
+    "specialty": "obstetrics-gynaecology",
+    "within25km": 18,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Vivekanand Hospital and Fertility Centre",
+      "Jaipur Fertility Centre",
+      "International Fertility and Health Care Centre"
+    ]
+  },
+  {
+    "city": "Jaipur",
+    "specialty": "urology",
+    "within25km": 3,
+    "countCapped": false,
+    "effectiveRadiusKm": 50,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": "Source coverage is partial. Specialty tags may come from facility names. Confirm departments with the facility.",
+    "sampleNames": [
+      "Dr Roy Chowdary's Institute Of Urology",
+      "KKS Urology and General Hospital",
+      "Dr. Suresh Yadav's Urology Clinic"
+    ]
+  },
+  {
+    "city": "Jaipur",
+    "specialty": "paediatrics",
+    "within25km": 20,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Dr Atuls Child Hospital",
+      "Balodia Child Clinic",
+      "Maharshi Child Hospital"
+    ]
+  },
+  {
+    "city": "Lucknow",
+    "specialty": "ophthalmology",
+    "within25km": 27,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Lucknow Eye Hospital",
+      "Indira Gandhi Eye Hospital And Research Centre",
+      "Mansarovar Eye Hospital"
+    ]
+  },
+  {
+    "city": "Lucknow",
+    "specialty": "orthopaedics",
+    "within25km": 4,
+    "countCapped": false,
+    "effectiveRadiusKm": 50,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": "Source coverage is partial. Specialty tags may come from facility names. Confirm departments with the facility.",
+    "sampleNames": [
+      "Brahmaesh Orthopaedic And Taruma Centre",
+      "Aliganj Orthopadic and Orthoscopy Centre",
+      "Dr. Santosh Singh"
+    ]
+  },
+  {
+    "city": "Lucknow",
+    "specialty": "physiotherapy",
+    "within25km": 0,
+    "countCapped": false,
+    "effectiveRadiusKm": 50,
+    "coverage": "partial",
+    "outcome": "no_filter_matches",
+    "explanation": "Source coverage is partial. Specialty tags may come from facility names. Confirm departments with the facility.",
+    "sampleNames": []
+  },
+  {
+    "city": "Lucknow",
+    "specialty": "dentistry",
+    "within25km": 2,
+    "countCapped": false,
+    "effectiveRadiusKm": 50,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": "Source coverage is partial. Specialty tags may come from facility names. Confirm departments with the facility.",
+    "sampleNames": [
+      "Dr Kanchan Srivastava Dermatologist",
+      "32INTACT"
+    ]
+  },
+  {
+    "city": "Lucknow",
+    "specialty": "obstetrics-gynaecology",
+    "within25km": 19,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Kamla Devi Memorial Hospital And Fertility Centre",
+      "Awanti Bai Mahila Hospitals",
+      "Ranjana Nursing and Maternity Home"
+    ]
+  },
+  {
+    "city": "Lucknow",
+    "specialty": "urology",
+    "within25km": 1,
+    "countCapped": false,
+    "effectiveRadiusKm": 50,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": "Source coverage is partial. Specialty tags may come from facility names. Confirm departments with the facility.",
+    "sampleNames": [
+      "Sanjay Gandhi Postgraduate Institute of Medical Sciences & Hospital"
+    ]
+  },
+  {
+    "city": "Lucknow",
+    "specialty": "paediatrics",
+    "within25km": 10,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Dr Begs Child Care",
+      "Vardaan Children Hospital",
+      "Mother And Child Care Centre, Lucknow"
+    ]
+  },
+  {
+    "city": "Pune",
+    "specialty": "ophthalmology",
+    "within25km": 36,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "S P Deshpande Eye Clinic",
+      "Vishwaniranjan Eye Hospital",
+      "Wagh Eye Clinic"
+    ]
+  },
+  {
+    "city": "Pune",
+    "specialty": "orthopaedics",
+    "within25km": 18,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Specklin Superspeciality Centre",
+      "Orthopaedic Speciality Care",
+      "Dr. Pramod Bhilare Orthopaedic Spine Clinic"
+    ]
+  },
+  {
+    "city": "Pune",
+    "specialty": "physiotherapy",
+    "within25km": 2,
+    "countCapped": false,
+    "effectiveRadiusKm": 50,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": "Source coverage is partial. Specialty tags may come from facility names. Confirm departments with the facility.",
+    "sampleNames": [
+      "Aadhya Orthopaedic and Physiotherapy Care",
+      "Physiotherapy Center Pune"
+    ]
+  },
+  {
+    "city": "Pune",
+    "specialty": "dentistry",
+    "within25km": 18,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "dental health care",
+      "Tapadiya's Dental Casa",
+      "Dr. Balani's Speciality Dental Clinic"
+    ]
+  },
+  {
+    "city": "Pune",
+    "specialty": "obstetrics-gynaecology",
+    "within25km": 16,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Pune Fertility Center",
+      "ONP Leela Hospital",
+      "Red blood hospital"
+    ]
+  },
+  {
+    "city": "Pune",
+    "specialty": "urology",
+    "within25km": 5,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "The Urology Clinic | Dr. Ketan Pai",
+      "Pramodini Urology Foundation",
+      "Kanitkar Urology Clinic"
+    ]
+  },
+  {
+    "city": "Pune",
+    "specialty": "paediatrics",
+    "within25km": 11,
+    "countCapped": false,
+    "effectiveRadiusKm": 25,
+    "coverage": "partial",
+    "outcome": "matches",
+    "explanation": null,
+    "sampleNames": [
+      "Dr. Karve Childrens Hospital",
+      "Shintre Hospital",
+      "Shaishav Children's Hospital"
+    ]
+  }
+]

@@ -1,0 +1,91 @@
+"""Hindi/Hinglish anchors and transparent conversational spelling variants.
+
+Generated prefixes are counted as phrase variants, not independently reviewed synonyms.
+"""
+ANCHORS = {
+    "dysuria": ("peshab mein jalan", "peshab me jalan", "पेशाब में जलन"),
+    "frequency": ("baar baar peshab", "bar bar peshab", "बार बार पेशाब"),
+    "flank pain": ("kamar ke side dard", "peeth ke side dard", "कमर के किनारे दर्द"),
+    "fever": ("bukhar", "bukhaar", "बुखार"),
+    "haematuria": ("peshab mein khoon", "peshab me khun", "पेशाब में खून"),
+    "runny nose": ("naak behna", "nak bahna", "नाक बहना"),
+    "sneezing": ("chheenk", "chink", "छींक"),
+    "blocked nose": ("naak band", "nak bandh", "नाक बंद"),
+    "sore throat": ("gale mein dard", "gale me dard", "गले में दर्द"),
+    "dry cough": ("sukhi khansi", "sookhi khaansi", "सूखी खांसी"),
+    "productive cough": ("balgam wali khansi", "balgham ki khansi", "बलगम वाली खांसी"),
+    "cough": ("khansi", "khaansi", "खांसी"),
+    "persistent cough": ("lambe samay se khansi", "teen hafte se khansi", "तीन हफ्ते से खांसी"),
+    "wheezing": ("saans mein seeti", "saans me siti", "सांस में सीटी"),
+    "blurred vision": ("dhundhla dikhna", "dhundla dikhai", "धुंधला दिखना"),
+    "red eye": ("aankh lal", "ankh laal", "आंख लाल"),
+    "dry eyes": ("aankh sukhna", "ankhon me sukhapan", "आंखों में सूखापन"),
+    "watering eyes": ("aankh se paani", "ankhon se pani", "आंख से पानी"),
+    "itchy eyes": ("aankh mein khujli", "ankhon me khujali", "आंख में खुजली"),
+    "sticky eyes": ("aankh chipakna", "ankhen chipakti", "आंख चिपकना"),
+    "skin rash": ("skin par dane", "chamdi par daane", "त्वचा पर दाने"),
+    "itchy skin": ("khujli", "khujali", "खुजली"),
+    "dry skin": ("sukhi twacha", "sookhi chamdi", "सूखी त्वचा"),
+    "pimples": ("muhase", "munhase", "मुंहासे"),
+    "painful blisters": ("dard wale chale", "dard wale chhale", "दर्द वाले छाले"),
+    "ring rash": ("gol daag", "gol nishan khujli", "गोल खुजली वाले दाग"),
+    "back pain": ("kamar dard", "peeth mein dard", "कमर दर्द"),
+    "knee pain": ("ghutne mein dard", "ghutne me dard", "घुटने में दर्द"),
+    "joint stiffness": ("jodo mein akad", "jodon me akad", "जोड़ों में अकड़न"),
+    "joint pain": ("jodo mein dard", "jodon me dard", "जोड़ों में दर्द"),
+    "neck pain": ("gardan dard", "gardan mein dard", "गर्दन दर्द"),
+    "shoulder pain": ("kandhe mein dard", "kandhe me dard", "कंधे में दर्द"),
+    "heel pain": ("edi mein dard", "aedi me dard", "एड़ी में दर्द"),
+    "sports injury": ("khelte waqt chot", "khelne se chot", "खेलते समय चोट"),
+    "muscle tightness": ("maanspeshiyon mein khichav", "manspeshi khinchav", "मांसपेशियों में खिंचाव"),
+    "morning stiffness": ("subah jodon mein akad", "subah akad", "सुबह जोड़ों में अकड़न"),
+    "hand tingling": ("hath mein jhanjhanahat", "haath me jhanjhanahat", "हाथ में झनझनाहट"),
+    "tingling feet": ("pair mein jhanjhanahat", "pairo me jhanjhanahat", "पैर में झनझनाहट"),
+    "earache": ("kaan dard", "kan mein dard", "कान दर्द"),
+    "ear discharge": ("kaan se pani", "kan se paani", "कान से पानी"),
+    "ear ringing": ("kaan mein awaz", "kan me aawaz", "कान में आवाज"),
+    "toothache": ("daant dard", "dant mein dard", "दांत दर्द"),
+    "bleeding gums": ("masudo se khoon", "masoodon se khun", "मसूड़ों से खून"),
+    "gum swelling": ("masudo ki sujan", "masoodon me soojan", "मसूड़ों की सूजन"),
+    "mouth ulcers": ("munh ke chale", "muh me chhale", "मुंह के छाले"),
+    "nausea": ("jee machalna", "ji machalna", "जी मचलना"),
+    "vomiting": ("ulti", "ultee", "उल्टी"),
+    "diarrhoea": ("dast", "patle dast", "दस्त"),
+    "abdominal cramps": ("pet mein marod", "pet me marod", "पेट में मरोड़"),
+    "abdominal pain": ("pet dard", "pait me dard", "पेट दर्द"),
+    "bloating": ("pet phoolna", "pait fulna", "पेट फूलना"),
+    "heartburn": ("seene mein jalan", "chhati me jalan", "सीने में जलन"),
+    "hard stools": ("sakht mal", "sakht potty", "सख्त मल"),
+    "infrequent stools": ("kabz", "kabj", "कब्ज"),
+    "yellow eyes": ("aankh peeli", "ankh pili", "आंख पीली"),
+    "dark urine": ("gehra peshab", "gadha peshab", "गहरा पेशाब"),
+    "loss of appetite": ("bhook kam", "bhukh nahi lagti", "भूख कम"),
+    "excessive thirst": ("bahut pyas", "bahut pyaas", "बहुत प्यास"),
+    "fatigue": ("thakan", "thakaan", "थकान"),
+    "weight loss": ("wajan ghatna", "vajan kam hona", "वजन घटना"),
+    "weight gain": ("wajan badhna", "vajan badhna", "वजन बढ़ना"),
+    "palpitations": ("dil tez dhadakna", "dhadkan tez", "दिल तेज धड़कना"),
+    "dizziness": ("chakkar", "chakar", "चक्कर"),
+    "body aches": ("badan dard", "badan me dard", "बदन दर्द"),
+    "chills": ("thand lagna", "kapkapi", "कंपकंपी"),
+    "night sweats": ("raat ko pasina", "rat ko paseena", "रात को पसीना"),
+    "period cramps": ("period mein dard", "mahwari me dard", "माहवारी में दर्द"),
+    "irregular periods": ("aniyamit periods", "period time par nahi", "अनियमित माहवारी"),
+    "vaginal itching": ("yoni mein khujli", "yoni me khujali", "योनि में खुजली"),
+    "low mood": ("man udaas", "mann udas", "मन उदास"),
+    "poor sleep": ("neend kam", "nind kam", "नींद कम"),
+    "persistent worry": ("bahut chinta", "lagatar chinta", "लगातार चिंता"),
+    "dry mouth": ("munh sukhna", "muh sookhna", "मुंह सूखना"),
+    "swollen ankles": ("takhne mein sujan", "pair me soojan", "टखने में सूजन"),
+}
+
+
+def aliases() -> dict[str, list[str]]:
+    result = {}
+    for feature, anchors in ANCHORS.items():
+        phrases = []
+        for index, anchor in enumerate(anchors):
+            prefixes = ("", "मुझे ", "मेरे को ") if index == 2 else ("", "mujhe ", "mere ko ")
+            phrases.extend(prefix + anchor for prefix in prefixes)
+        result[feature] = list(dict.fromkeys(phrases))
+    return result

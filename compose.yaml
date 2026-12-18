@@ -1,0 +1,200 @@
+name: medimatch
+
+x-db-url: &db-url "${MM_DATABASE_URL:-postgresql://medimatch:${POSTGRES_PASSWORD:?Generate .env with python deploy/init_env.py}@db:5432/medimatch}"
+x-backend-image: &backend-image medimatch-backend:local
+x-storage-env: &storage-env
+  MM_S3_BUCKET: "${MM_S3_BUCKET:-}"
+  MM_S3_ENDPOINT_URL: "${MM_S3_ENDPOINT_URL:-}"
+  AWS_DEFAULT_REGION: "${AWS_DEFAULT_REGION:-}"
+  AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID:-}"
+  AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY:-}"
+  AWS_SESSION_TOKEN: "${AWS_SESSION_TOKEN:-}"
+x-backend-env: &backend-env
+  <<: *storage-env
+  MM_DATABASE_URL: *db-url
+  MM_DATABASE_POOL_SIZE: "${MM_DATABASE_POOL_SIZE:-5}"
+  MM_SIGNING_KEY: "${MM_SIGNING_KEY:?Generate .env with python deploy/init_env.py}"
+  MM_ENCRYPTION_KEY: "${MM_ENCRYPTION_KEY:?Generate .env with python deploy/init_env.py}"
+  MM_ORIGIN: "${MM_ORIGIN:-http://localhost:3000}"
+  MM_SYNTHETIC_ONLY: "${MM_SYNTHETIC_ONLY:-false}"
+  MM_SECURE_COOKIES: "true"
+  MM_SCANNER: "${MM_SCANNER:-}"
+x-app-safety: &app-safety
+  init: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    platform: linux/amd64
+    environment:
+      POSTGRES_USER: medimatch
+      POSTGRES_DB: medimatch
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Generate .env with python deploy/init_env.py}"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, medimatch, -d, medimatch]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:v1.34.0
+    environment:
+      MP_MAX_MESSAGES: "50"
+    ports:
+      - "127.0.0.1:${MEDIMATCH_MAIL_PORT:-8025}:8025"
+    restart: unless-stopped
+
+  migrate:
+    <<: *app-safety
+    image: *backend-image
+    pull_policy: never
+    environment:
+      MM_DATABASE_URL: *db-url
+    command: [python, -m, medimatch.migrate]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *app-safety
+    image: *backend-image
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: "${MEDIMATCH_BACKEND_TARGET:-runtime}"
+    environment:
+      <<: *backend-env
+      MM_SMTP_HOST: "${MM_SMTP_HOST:-mailpit}"
+      MM_SMTP_PORT: "${MM_SMTP_PORT:-1025}"
+      MM_SMTP_SENDER: "${MM_SMTP_SENDER:-MediMatch <auth@example.test>}"
+      MM_SMTP_USERNAME: "${MM_SMTP_USERNAME:-}"
+      MM_SMTP_PASSWORD: "${MM_SMTP_PASSWORD:-}"
+      MM_SMTP_STARTTLS: "${MM_SMTP_STARTTLS:-false}"
+      MM_GOOGLE_PLACES_KEY: "${MM_GOOGLE_PLACES_KEY:-}"
+      NEXT_PUBLIC_GOOGLE_MAPS_KEY: "${NEXT_PUBLIC_GOOGLE_MAPS_KEY:-}"
+      NEXT_PUBLIC_GOOGLE_MAP_ID: "${NEXT_PUBLIC_GOOGLE_MAP_ID:-}"
+      MM_OPENAI_KEY: "${MM_OPENAI_KEY:-}"
+      MM_EXTRACTION_MODEL: "${MM_EXTRACTION_MODEL:-}"
+      MM_TRANSCRIPTION_MODEL: "${MM_TRANSCRIPTION_MODEL:-}"
+    volumes:
+      - reports:/var/lib/medimatch/reports
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3).status == 204"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      mailpit:
+        condition: service_started
+    restart: unless-stopped
+
+  worker:
+    <<: *app-safety
+    image: *backend-image
+    pull_policy: never
+    command: [python, -m, medimatch.worker]
+    environment:
+      <<: *backend-env
+      MM_OPENAI_KEY: "${MM_OPENAI_KEY:-}"
+      MM_EXTRACTION_MODEL: "${MM_EXTRACTION_MODEL:-}"
+    volumes:
+      - reports:/var/lib/medimatch/reports
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  web:
+    <<: *app-safety
+    image: medimatch-web:local
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        MEDIMATCH_API_ORIGIN: http://api:8000
+        NEXT_PUBLIC_GOOGLE_MAPS_KEY: "${NEXT_PUBLIC_GOOGLE_MAPS_KEY:-}"
+        NEXT_PUBLIC_GOOGLE_MAP_ID: "${NEXT_PUBLIC_GOOGLE_MAP_ID:-}"
+        NEXT_PUBLIC_MAP_TILES: "${NEXT_PUBLIC_MAP_TILES:-}"
+        NEXT_PUBLIC_MAP_ATTRIBUTION: "${NEXT_PUBLIC_MAP_ATTRIBUTION:-}"
+    environment:
+      MEDIMATCH_LOCAL_MAIL_PORT: "${MEDIMATCH_MAIL_PORT:-8025}"
+      MEDIMATCH_SYNTHETIC_ONLY: "${MM_SYNTHETIC_ONLY:-false}"
+    ports:
+      - "127.0.0.1:${MEDIMATCH_HTTP_PORT:-3000}:3000"
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/v1/health').then(r => { if (r.status !== 204) process.exitCode = 1 }).catch(() => process.exitCode = 1)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    depends_on:
+      api:
+        condition: service_healthy
+      worker:
+        condition: service_started
+    restart: unless-stopped
+
+  etl:
+    <<: *app-safety
+    profiles: [data]
+    image: medimatch-directory-etl:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: directory-etl
+    working_dir: /var/lib/medimatch/etl
+    environment:
+      MM_DATABASE_URL: *db-url
+      MM_WHO_ICD_CLIENT_ID: "${MM_WHO_ICD_CLIENT_ID:-}"
+      MM_WHO_ICD_CLIENT_SECRET: "${MM_WHO_ICD_CLIENT_SECRET:-}"
+    command: [python, -m, medimatch.etl, bootstrap, --seeds, /seed]
+    volumes:
+      - directory_cache:/var/lib/medimatch/etl
+      - type: bind
+        source: ./.medimatch-data
+        target: /seed
+        read_only: true
+        bind:
+          create_host_path: true
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  test-db:
+    profiles: [ci]
+    image: postgis/postgis:17-3.5
+    platform: linux/amd64
+    environment:
+      POSTGRES_USER: medimatch_test
+      POSTGRES_DB: medimatch_test
+      POSTGRES_PASSWORD: local-ci-test-only
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, medimatch_test, -d, medimatch_test]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  tests:
+    <<: *app-safety
+    profiles: [ci]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: test
+    environment:
+      MM_TEST_DATABASE_URL: postgresql://medimatch_test:local-ci-test-only@test-db:5432/medimatch_test
+    depends_on:
+      test-db:
+        condition: service_healthy
+
+volumes:
+  postgres:
+  reports:
+  directory_cache:

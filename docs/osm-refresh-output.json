@@ -1,0 +1,19 @@
+{
+  "publication": "published",
+  "as_of": "2026-12-16T21:21:18+00:00",
+  "exported_geometries": 157132,
+  "outside_scope_or_unusable_geometry": 53,
+  "accepted_source_ids": 146972,
+  "by_kind": {
+    "blood_donation": 2379,
+    "clinic": 22968,
+    "dentist": 6360,
+    "doctors": 3874,
+    "hospital": 56264,
+    "laboratory": 1306,
+    "other_healthcare": 45388,
+    "pharmacy": 8433
+  },
+  "attribution": "\u00a9 OpenStreetMap contributors (ODbL 1.0)",
+  "published_named_venues": 77387
+}

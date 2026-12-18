@@ -1,0 +1,41 @@
+icd|condition|specialty|group|features|urgency|nhs|source
+H52.7|Refractive error or focusing difficulty|ophthalmology|eye|blurred vision,eye strain,distance blur|soon|short-sightedness|https://medlineplus.gov/refractiveerrors.html
+M54.5|Mechanical lower back pain|orthopaedics|joint|back pain,movement pain,muscle tightness|routine|back-pain|https://medlineplus.gov/backpain.html
+M25.5|Joint pain requiring examination|orthopaedics|joint|joint stiffness,joint pain,movement pain|soon|joint-pain|https://medlineplus.gov/jointdisorders.html
+T14.3|Sprain or strain after injury|orthopaedics|joint|sports injury,local swelling,movement pain|soon|sprains-and-strains|https://medlineplus.gov/sprainsandstrains.html
+L30.9|Dermatitis or skin irritation|dermatology|skin|skin rash,itchy skin,dry skin|soon|contact-dermatitis|https://medlineplus.gov/rashes.html
+K02.9|Dental decay|dentistry|gut|toothache,sweet sensitivity,tooth hole|soon|tooth-decay|https://medlineplus.gov/toothdecay.html
+K04.7|Dental abscess|dentistry|gut|gum swelling,toothache,bad taste|today|dental-abscess|https://medlineplus.gov/toothdisorders.html
+K05.1|Gum inflammation|dentistry|gut|bleeding gums,red gums,bad breath|soon|gum-disease|https://medlineplus.gov/gumdisease.html
+B54|Malaria to exclude after exposure|infectious-diseases|metabolic|fever,chills,sweating,travel malaria|today|malaria|https://medlineplus.gov/malaria.html
+A90|Dengue to exclude after mosquito exposure|infectious-diseases|metabolic|fever,body aches,behind eye pain,mosquito exposure|today|dengue|https://medlineplus.gov/dengue.html
+A01.0|Typhoid fever to exclude after exposure|infectious-diseases|gut|persistent fever,abdominal pain,unsafe water,headache|today|typhoid-fever|https://medlineplus.gov/salmonellainfections.html
+A15.9|Pulmonary tuberculosis to exclude|pulmonology|airway|persistent cough,night sweats,weight loss,tb contact|today|tuberculosis-tb|https://medlineplus.gov/tuberculosis.html
+B15.9|Hepatitis A to exclude|gastroenterology|gut|yellow eyes,dark urine,loss of appetite,unsafe water|today|hepatitis-a|https://medlineplus.gov/hepatitisa.html
+B17.2|Hepatitis E to exclude|gastroenterology|gut|yellow eyes,dark urine,unsafe water,nausea|today|hepatitis|https://medlineplus.gov/hepatitis.html
+B86|Scabies|dermatology|skin|night itch,itchy skin,household itch,finger rash|soon|scabies|https://medlineplus.gov/scabies.html
+B35.3|Athlete's foot|dermatology|skin|toe web itch,peeling feet,itchy skin|routine|athletes-foot|https://medlineplus.gov/athletesfoot.html
+B37.0|Oral thrush|dentistry|gut|white mouth patches,sore mouth,altered taste|soon|oral-thrush-mouth-thrush|https://medlineplus.gov/yeastinfections.html
+B37.3|Vaginal thrush|obstetrics-gynaecology|pelvic|vaginal itching,thick white discharge,soreness|soon|thrush-in-men-and-women|https://medlineplus.gov/yeastinfections.html
+N39.3|Stress urinary incontinence|urology|urinary|leaks with coughing,urine leakage,pelvic weakness|routine|urinary-incontinence|https://medlineplus.gov/urinaryincontinence.html
+N40|Benign prostate enlargement|urology|urinary|weak stream,hesitancy,night urination,incomplete emptying|soon|prostate-enlargement|https://medlineplus.gov/enlargedprostatebph.html
+N18.9|Reduced kidney function requiring testing|nephrology|metabolic|swollen ankles,foamy urine,fatigue,reduced urine|soon|kidney-disease|https://medlineplus.gov/kidneydiseases.html
+D64.9|Anaemia requiring a blood count|haematology|metabolic|pallor,fatigue,dizziness,exertional breathlessness|soon|anaemia|https://medlineplus.gov/anemia.html
+E53.8|Vitamin B12 deficiency|primary-care|metabolic|tingling feet,sore tongue,fatigue,pallor|soon|vitamin-b12-or-folate-deficiency-anaemia|https://medlineplus.gov/bvitamins.html
+E55.9|Vitamin D deficiency to consider|primary-care|metabolic|diffuse bone pain,muscle weakness,low sunlight|routine|vitamins-and-minerals/vitamin-d|https://medlineplus.gov/vitaminddeficiency.html
+E86|Dehydration|primary-care|metabolic|dry mouth,dark urine,dizziness,reduced urine|soon|dehydration|https://medlineplus.gov/dehydration.html
+M77.1|Tennis elbow|orthopaedics|joint|outer elbow pain,grip pain,overuse|routine|tennis-elbow|https://medlineplus.gov/elbowinjuriesanddisorders.html
+M75.1|Rotator cuff related shoulder pain|orthopaedics|joint|shoulder pain,overhead pain,night shoulder pain|soon|shoulder-pain|https://medlineplus.gov/shoulderinjuriesanddisorders.html
+M79.1|Muscle pain or strain|physiotherapy|joint|muscle tightness,movement pain,overuse|routine|sprains-and-strains|https://medlineplus.gov/muscledisorders.html
+M54.2|Neck pain or mechanical strain|physiotherapy|joint|neck pain,neck stiffness,desk work|routine|neck-pain-and-stiff-neck|https://medlineplus.gov/neckinjuriesanddisorders.html
+H01.0|Blepharitis|ophthalmology|eye|crusty eyelids,itchy eyelids,red eye|soon|blepharitis|https://medlineplus.gov/eyeliddisorders.html
+H60.4|Outer ear blockage requiring examination|ent|ear|blocked ear,ear discharge,hearing loss|soon|ear-infections|https://medlineplus.gov/eardisorders.html
+H93.1|Tinnitus|ent|ear|ear ringing,buzzing ear,hearing difficulty|routine|tinnitus|https://medlineplus.gov/tinnitus.html
+J04.0|Laryngitis|ent|airway|hoarse voice,sore throat,dry cough|routine|laryngitis|https://medlineplus.gov/voicedisorders.html
+J11.1|Influenza-like illness|primary-care|airway|fever,body aches,dry cough,fatigue|soon|flu|https://medlineplus.gov/flu.html
+U07.1|COVID-19 to consider with testing|primary-care|airway|dry cough,fever,loss of smell,exposure covid|soon|covid-19|https://medlineplus.gov/covid19coronavirusdisease2019.html
+K29.7|Gastritis or stomach irritation|gastroenterology|gut|upper abdominal burning,nausea,after meals|soon|gastritis|https://medlineplus.gov/stomachdisorders.html
+K64.9|Haemorrhoids|general-surgery|gut|anal lump,bright red blood,anal itch|soon|piles-haemorrhoids|https://medlineplus.gov/hemorrhoids.html
+K12.0|Mouth ulcers|dentistry|gut|mouth ulcers,sore mouth,round mouth sore|routine|mouth-ulcers|https://medlineplus.gov/mouthdisorders.html
+F40.1|Social anxiety|psychiatry|mental|fear social situations,avoid social situations,persistent worry|soon|social-anxiety|https://medlineplus.gov/anxiety.html
+F43.1|Post-traumatic stress symptoms|psychiatry|mental|flashbacks,nightmares,trauma reminder|soon|mental-health/conditions/post-traumatic-stress-disorder-ptsd/overview|https://medlineplus.gov/posttraumaticstressdisorder.html

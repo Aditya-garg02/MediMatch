@@ -1,0 +1,628 @@
+{
+  "needs": [
+    {
+      "code": "cancer-care",
+      "name": "Cancer care",
+      "specialtyCodes": [
+        "oncology",
+        "medical-oncology",
+        "surgical-oncology",
+        "radiation-oncology"
+      ],
+      "aliases": [
+        "cancer",
+        "oncology",
+        "tumour",
+        "tumor"
+      ]
+    },
+    {
+      "code": "heart-surgery",
+      "name": "Heart surgery",
+      "specialtyCodes": [
+        "cardiothoracic-surgery",
+        "cardiology"
+      ],
+      "aliases": [
+        "cardiac surgery",
+        "heart surgery",
+        "heart bypass",
+        "cardiothoracic surgery"
+      ]
+    }
+  ],
+  "specialtyAliases": {
+    "primary-care": [
+      "general practitioner",
+      "family doctor",
+      "family medicine",
+      "GP",
+      "general physician"
+    ],
+    "cardiology": [
+      "cardiologist",
+      "heart",
+      "blood pressure"
+    ],
+    "cardiothoracic-surgery": [
+      "cardiac surgeon",
+      "heart surgeon",
+      "cardiothoracic surgeon"
+    ],
+    "endocrinology": [
+      "endocrinologist",
+      "diabetes",
+      "diabetologist",
+      "thyroid",
+      "hormones"
+    ],
+    "oncology": [
+      "oncologist",
+      "cancer"
+    ],
+    "medical-oncology": [
+      "medical oncologist",
+      "chemotherapy"
+    ],
+    "surgical-oncology": [
+      "surgical oncologist",
+      "cancer surgery"
+    ],
+    "radiation-oncology": [
+      "radiation oncologist",
+      "radiotherapy"
+    ],
+    "urology": [
+      "urologist",
+      "urinary",
+      "kidney stones",
+      "bladder",
+      "prostate"
+    ],
+    "dermatology": [
+      "dermatologist",
+      "skin",
+      "rashes",
+      "acne",
+      "eczema",
+      "hair loss",
+      "psoriasis"
+    ],
+    "nephrology": [
+      "nephrologist",
+      "kidney disease",
+      "renal",
+      "dialysis"
+    ],
+    "ent": [
+      "ENT",
+      "otolaryngologist",
+      "ear",
+      "nose",
+      "throat",
+      "sinus",
+      "hearing"
+    ],
+    "orthopaedics": [
+      "orthopedics",
+      "orthopedic",
+      "orthopaedic",
+      "orthopedist",
+      "orthopaedist",
+      "bones",
+      "fractures",
+      "joint",
+      "knee",
+      "sports injury"
+    ],
+    "paediatrics": [
+      "pediatrics",
+      "pediatrician",
+      "paediatrician",
+      "children",
+      "child",
+      "baby",
+      "babies"
+    ],
+    "obstetrics-gynaecology": [
+      "gynecology",
+      "gynaecologist",
+      "gynecologist",
+      "obstetrician",
+      "pregnancy",
+      "menstrual",
+      "periods",
+      "women's health"
+    ],
+    "psychiatry": [
+      "psychiatrist",
+      "mental health",
+      "anxiety",
+      "depression"
+    ],
+    "neurology": [
+      "neurologist",
+      "brain",
+      "nerve",
+      "migraine",
+      "epilepsy",
+      "headache"
+    ],
+    "ophthalmology": [
+      "ophthalmologist",
+      "eye",
+      "vision",
+      "cataract",
+      "glaucoma"
+    ],
+    "gastroenterology": [
+      "gastroenterologist",
+      "digestive",
+      "stomach",
+      "gut",
+      "liver",
+      "bowel",
+      "acidity"
+    ],
+    "pulmonology": [
+      "pulmonologist",
+      "respiratory",
+      "chest physician",
+      "lung",
+      "asthma",
+      "breathing"
+    ],
+    "general-surgery": [
+      "general surgeon",
+      "hernia",
+      "gallbladder",
+      "appendix"
+    ],
+    "rheumatology": [
+      "rheumatologist",
+      "inflammatory arthritis",
+      "autoimmune",
+      "lupus"
+    ],
+    "dentistry": [
+      "dentist",
+      "dental",
+      "teeth",
+      "tooth",
+      "gums"
+    ],
+    "haematology": [
+      "hematology",
+      "haematologist",
+      "hematologist",
+      "blood disorders",
+      "anaemia",
+      "anemia"
+    ],
+    "neurosurgery": [
+      "neurosurgeon",
+      "brain surgery",
+      "spine surgery"
+    ],
+    "geriatrics": [
+      "geriatrician",
+      "elderly",
+      "senior health",
+      "older adults"
+    ],
+    "infectious-diseases": [
+      "infection",
+      "infectious disease specialist"
+    ],
+    "rehabilitation": [
+      "physiatrist",
+      "rehab",
+      "physiotherapy",
+      "physical therapy"
+    ]
+  },
+  "centers": [
+    {
+      "id": "tmh-mumbai",
+      "name": "Tata Memorial Hospital",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "needCodes": [
+        "cancer-care"
+      ],
+      "specialtyCodes": [
+        "oncology"
+      ],
+      "evidence": [
+        {
+          "type": "specialty_network",
+          "label": "National Cancer Grid member and hub",
+          "url": "https://www.ncgindia.org/hospitals-and-institutions/members",
+          "checkedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "bbc-guwahati",
+      "name": "Dr. B. Borooah Cancer Institute",
+      "city": "Guwahati",
+      "state": "Assam",
+      "needCodes": [
+        "cancer-care"
+      ],
+      "specialtyCodes": [
+        "oncology"
+      ],
+      "evidence": [
+        {
+          "type": "specialty_network",
+          "label": "National Cancer Grid member",
+          "url": "https://www.ncgindia.org/hospitals-and-institutions/members",
+          "checkedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "tmc-kolkata",
+      "name": "Tata Medical Center",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "needCodes": [
+        "cancer-care"
+      ],
+      "specialtyCodes": [
+        "oncology"
+      ],
+      "evidence": [
+        {
+          "type": "specialty_network",
+          "label": "National Cancer Grid member",
+          "url": "https://www.ncgindia.org/hospitals-and-institutions/members",
+          "checkedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "aiims-ct-new-delhi",
+      "name": "AIIMS New Delhi Cardio-Thoracic Sciences Centre",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "needCodes": [
+        "heart-surgery"
+      ],
+      "specialtyCodes": [
+        "cardiothoracic-surgery",
+        "cardiology"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "Cardiothoracic and vascular surgery service",
+          "url": "https://aiims.edu/index.php/en/departments-and-centers/specialty-centers?id=258",
+          "checkedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "sctimst-cardio",
+      "osmId": "node/6957144844",
+      "name": "Sree Chitra Tirunal Institute for Medical Sciences and Technology",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "needCodes": [
+        "heart-surgery"
+      ],
+      "specialtyCodes": [
+        "cardiothoracic-surgery"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "Cardiovascular and thoracic surgery department",
+          "url": "https://new1.sctimst.ac.in/about-sctimst/departments-divisions/hospital-wing/cardiovascular-and-thoracic-surgery-department/",
+          "checkedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "pgimer-chandigarh",
+      "name": "Postgraduate Institute of Medical Education and Research (PGIMER)",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "address": "Sector 12, Chandigarh",
+      "needCodes": [
+        "heart-surgery"
+      ],
+      "specialtyCodes": [
+        "cardiology",
+        "cardiothoracic-surgery",
+        "dermatology",
+        "urology",
+        "nephrology",
+        "ent",
+        "orthopaedics",
+        "paediatrics",
+        "obstetrics-gynaecology",
+        "psychiatry",
+        "neurology",
+        "ophthalmology",
+        "gastroenterology",
+        "pulmonology",
+        "general-surgery",
+        "rheumatology",
+        "dentistry",
+        "haematology",
+        "neurosurgery",
+        "rehabilitation",
+        "endocrinology",
+        "radiation-oncology"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "PGIMER Citizen Charter, departmental services",
+          "url": "https://pgimer.edu.in/PGIMER_PORTAL/AbstractFilePath?FileName=Final+Citizen+Charter+PGIMER.pdf&FileType=E&PathKey=EDITORREPOSITORY_PATH",
+          "checkedOn": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "id": "yashoda-kaushambi",
+      "osmId": "node/1355998753",
+      "name": "Yashoda Super Speciality Hospitals, Kaushambi",
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "address": "H-1, 24, 26–27, Kaushambi, Ghaziabad 201010",
+      "needCodes": [
+        "heart-surgery",
+        "cancer-care"
+      ],
+      "specialtyCodes": [
+        "cardiology",
+        "cardiothoracic-surgery",
+        "endocrinology",
+        "medical-oncology",
+        "surgical-oncology",
+        "urology",
+        "dermatology",
+        "nephrology",
+        "ent",
+        "orthopaedics",
+        "paediatrics",
+        "obstetrics-gynaecology",
+        "psychiatry",
+        "neurology",
+        "ophthalmology",
+        "gastroenterology",
+        "pulmonology",
+        "general-surgery",
+        "rheumatology",
+        "dentistry",
+        "haematology",
+        "neurosurgery",
+        "rehabilitation"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "Kaushambi campus scope of services",
+          "url": "https://www.yashodahospital.org/scope-of-services-handbook-kaushambi.php",
+          "checkedOn": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "id": "yashoda-medicity-indirapuram",
+      "osmId": "way/1548186958",
+      "name": "Yashoda Medicity, Indirapuram",
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "address": "Hospital Plot, Shakti Khand 2, Indirapuram, Ghaziabad 201014",
+      "needCodes": [
+        "heart-surgery",
+        "cancer-care"
+      ],
+      "specialtyCodes": [
+        "cardiology",
+        "cardiothoracic-surgery",
+        "endocrinology",
+        "medical-oncology",
+        "surgical-oncology",
+        "radiation-oncology",
+        "urology",
+        "dermatology",
+        "nephrology",
+        "ent",
+        "orthopaedics",
+        "paediatrics",
+        "obstetrics-gynaecology",
+        "psychiatry",
+        "neurology",
+        "ophthalmology",
+        "gastroenterology",
+        "pulmonology",
+        "general-surgery",
+        "rheumatology",
+        "dentistry",
+        "haematology",
+        "neurosurgery",
+        "geriatrics",
+        "infectious-diseases",
+        "rehabilitation"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "Indirapuram campus scope of services",
+          "url": "https://www.yashodahospital.org/scope-of-services-handbook-medicity.php",
+          "checkedOn": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "id": "cmc-vellore-family-medicine",
+      "name": "Christian Medical College Vellore, Family Medicine",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "address": "Schell Eye Hospital campus, Arni Road, Vellore",
+      "needCodes": [],
+      "specialtyCodes": [
+        "primary-care"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "CMC Vellore Family Medicine outpatient service",
+          "url": "https://www.cmch-vellore.edu/family-medicine/",
+          "checkedOn": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "id": "aiims-new-delhi-main",
+      "name": "AIIMS New Delhi, Main Hospital",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "address": "Ansari Nagar, New Delhi 110029",
+      "needCodes": [
+        "heart-surgery"
+      ],
+      "specialtyCodes": [
+        "primary-care",
+        "cardiology",
+        "cardiothoracic-surgery",
+        "dermatology",
+        "urology",
+        "nephrology",
+        "ent",
+        "orthopaedics",
+        "paediatrics",
+        "obstetrics-gynaecology",
+        "psychiatry",
+        "gastroenterology",
+        "pulmonology",
+        "rheumatology",
+        "dentistry",
+        "haematology",
+        "endocrinology",
+        "geriatrics",
+        "rehabilitation"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "AIIMS New Delhi departments",
+          "url": "https://www.aiims.edu/index.php/en/obst_home",
+          "checkedOn": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "id": "cmc-vellore-town",
+      "osmId": "way/120272987",
+      "name": "Christian Medical College Vellore, Town Campus",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "address": "Ida Scudder Road, Vellore 632004",
+      "needCodes": [
+        "cancer-care"
+      ],
+      "specialtyCodes": [
+        "primary-care",
+        "dermatology",
+        "urology",
+        "nephrology",
+        "ent",
+        "orthopaedics",
+        "paediatrics",
+        "obstetrics-gynaecology",
+        "psychiatry",
+        "neurology",
+        "gastroenterology",
+        "pulmonology",
+        "general-surgery",
+        "rheumatology",
+        "dentistry",
+        "haematology",
+        "neurosurgery",
+        "endocrinology",
+        "geriatrics",
+        "infectious-diseases",
+        "rehabilitation",
+        "medical-oncology",
+        "radiation-oncology"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "CMC Vellore clinical departments",
+          "url": "https://www.cmch-vellore.edu/departments/",
+          "checkedOn": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "id": "sgpgi-lucknow",
+      "focusCodes": ["urology", "nephrology"],
+      "osmId": "way/214823970",
+      "name": "Sanjay Gandhi Postgraduate Institute of Medical Sciences",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "address": "Raebareli Road, Lucknow 226014",
+      "needCodes": ["kidney-transplant"],
+      "specialtyCodes": [
+        "cardiology",
+        "endocrinology",
+        "gastroenterology",
+        "haematology",
+        "nephrology",
+        "neurology",
+        "pulmonology",
+        "rheumatology",
+        "urology"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "SGPGI department directory",
+          "url": "https://www.sgpgims.org.in/Home/Departments.html",
+          "checkedOn": "2026-11-22"
+        },
+        {
+          "type": "official_service",
+          "label": "SGPGI Urology department and kidney transplant program",
+          "url": "https://sgpgims.org.in/Departments/Urology/en/page/About.html",
+          "checkedOn": "2026-11-22"
+        },
+        {
+          "type": "official_service",
+          "label": "SGPGI Nephrology and Renal Transplantation department",
+          "url": "https://sgpgims.org.in/Departments/Nephrology/Nephrology_index.html",
+          "checkedOn": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "id": "nimhans-bengaluru",
+      "name": "National Institute of Mental Health and Neuro Sciences",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "address": "Hosur Road, Bengaluru 560029",
+      "needCodes": [],
+      "specialtyCodes": [
+        "psychiatry",
+        "neurology",
+        "neurosurgery",
+        "rehabilitation"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "NIMHANS department directory",
+          "url": "https://www.nimhans.ac.in/departments",
+          "checkedOn": "2026-11-22"
+        }
+      ]
+    }
+  ]
+}

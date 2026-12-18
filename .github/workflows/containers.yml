@@ -1,0 +1,77 @@
+name: Verify and package containers
+
+on:
+  pull_request:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Prepare isolated Compose configuration
+        run: |
+          python3 deploy/init_env.py
+          docker compose --profile ci --profile data config --quiet
+      - name: Run backend regression tests against PostGIS
+        run: docker compose --profile ci run --build --rm tests
+      - name: Build and start the demo
+        run: docker compose up --build --wait --wait-timeout 150
+      - name: Verify the app through its public entry point
+        run: python3 deploy/smoke.py
+      - name: Show service state on failure
+        if: failure()
+        run: docker compose --profile ci ps --all
+      - name: Stop the disposable test stack
+        if: always()
+        run: docker compose --profile ci down --volumes
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
+    env:
+      RELEASE_API_ORIGIN: ${{ vars.MEDIMATCH_API_ORIGIN }}
+      RELEASE_MAPS_KEY: ${{ vars.NEXT_PUBLIC_GOOGLE_MAPS_KEY }}
+      RELEASE_MAP_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_MAP_ID }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Publish backend and web images to GitHub Container Registry
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          release="${GITHUB_REF_NAME}"
+          [[ "$release" =~ ^v[0-9][A-Za-z0-9_.-]{0,126}$ ]]
+          repo="ghcr.io/${GITHUB_REPOSITORY,,}"
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker build --file backend/Dockerfile --target runtime \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --tag "$repo/backend:$release" --tag "$repo/backend:$GITHUB_SHA" .
+          docker build --file frontend/Dockerfile \
+            --build-arg "MEDIMATCH_API_ORIGIN=${RELEASE_API_ORIGIN:-http://api:8000}" \
+            --build-arg "NEXT_PUBLIC_GOOGLE_MAPS_KEY=$RELEASE_MAPS_KEY" \
+            --build-arg "NEXT_PUBLIC_GOOGLE_MAP_ID=$RELEASE_MAP_ID" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --tag "$repo/web:$release" --tag "$repo/web:$GITHUB_SHA" .
+          docker push "$repo/backend:$GITHUB_SHA"
+          docker push "$repo/web:$GITHUB_SHA"
+          docker push "$repo/backend:$release"
+          docker push "$repo/web:$release"

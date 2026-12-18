@@ -1,0 +1,11 @@
+# Free portfolio demo. Public data is packaged in its image and restored on restart.
+services:
+  - type: web
+    name: medimatch-india-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/public-demo.Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: commit

@@ -1,0 +1,4133 @@
+openapi: 3.1.1
+info:
+  title: MediMatch API
+  version: 0.2.0
+  description: 'Phase 2 contract for an India-wide care directory and decision-support app. Health submissions
+    and responses use Cache-Control: no-store. Emergency routing precedes model calls. The API is served under
+    the same HTTPS origin as the browser app.'
+servers:
+- url: /api/v1
+  description: Same-origin versioned API
+tags:
+- name: Auth
+- name: Privacy
+- name: Intake
+- name: Reports
+- name: History
+- name: Directory
+- name: Feedback
+- name: Admin
+- name: Operations
+security:
+- AccessCookie: []
+paths:
+  /demo/examples/{scenario}:
+    get:
+      tags: [Intake]
+      operationId: publicExample
+      summary: View a fixed fictional assessment in public demo mode
+      security: []
+      parameters:
+        - in: path
+          name: scenario
+          required: true
+          schema: {type: string, enum: [symptoms, report]}
+      responses:
+        '200':
+          description: Schema-validated example with no submitted symptoms or reports.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompletedAssessment'
+        '404':
+          $ref: '#/components/responses/Problem404'
+  /health/config:
+    get:
+      tags: [Operations, Admin]
+      operationId: configurationHealth
+      summary: View integration configuration as an administrator
+      description: Requires an administrator session with recent MFA. Returns status labels only and performs no outbound requests.
+      security:
+        - AccessCookie: []
+      responses:
+        '200':
+          description: Configuration presence and format checks
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfigStatus'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+  /symptoms/autocomplete:
+    get:
+      operationId: autocompleteSymptoms
+      summary: Find known symptoms in English, Hindi or Hinglish
+      parameters:
+      - in: query
+        name: q
+        schema: {type: string, maxLength: 100}
+      responses:
+        '200':
+          description: Known symptom phrases
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: {type: array, items: {type: string}}
+  /assessments/{assessmentId}/details:
+    post:
+      operationId: streamAssessmentDetails
+      summary: Stream sourced details after the quick assessment
+      parameters:
+      - in: path
+        name: assessmentId
+        required: true
+        schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: Server sent JSON events with section and value fields. External extraction requires consent.
+          content:
+            text/event-stream:
+              schema: {type: string}
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+  /health:
+    get:
+      tags:
+      - Operations
+      operationId: getHealth
+      summary: Check API liveness
+      security: []
+      responses:
+        '204':
+          description: The API process is responding.
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /auth/otp/challenges:
+    post:
+      tags:
+      - Auth
+      operationId: requestOtp
+      summary: Request an email code
+      description: Requires the application origin. Returns the same status and shape for new, existing, or
+        ineligible accounts. Per-account deliveries can be suppressed without changing the response.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestOtp'
+      responses:
+        '202':
+          description: Challenge accepted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtpChallenge'
+        '400':
+          $ref: '#/components/responses/Problem400'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '503':
+          $ref: '#/components/responses/Problem503'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /auth/otp/sessions:
+    post:
+      tags:
+      - Auth
+      operationId: verifyOtp
+      summary: Create a session with an email code
+      description: Requires the application origin. Consumes the code atomically. A valid first sign-in creates
+        the member account.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtp'
+      responses:
+        '200':
+          description: Session issued.
+          headers:
+            Set-Cookie:
+              description: Separate Set-Cookie headers for access JWT, refresh token and CSRF nonce. Tokens
+                are Secure, HttpOnly and SameSite=Lax. The CSRF nonce is readable by the same-origin frontend.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/Problem400'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /auth/sessions/current:
+    post:
+      tags:
+      - Auth
+      operationId: refreshSession
+      summary: Rotate the session refresh token
+      description: Requires the application origin. Refresh tokens are single-use and rotated. Reuse invalidates
+        the token family. Refresh does not renew the original MFA elevation window.
+      security:
+      - RefreshCookie: []
+        Csrf: []
+      responses:
+        '200':
+          description: Session refreshed.
+          headers:
+            Set-Cookie:
+              description: Separate Set-Cookie headers for access JWT, refresh token and CSRF nonce. Tokens
+                are Secure, HttpOnly and SameSite=Lax. The CSRF nonce is readable by the same-origin frontend.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        default:
+          $ref: '#/components/responses/Unexpected'
+    delete:
+      tags:
+      - Auth
+      operationId: logout
+      summary: Revoke the current session
+      security:
+      - RefreshCookie: []
+        Csrf: []
+      responses:
+        '204':
+          description: Session revoked and cookies cleared.
+          headers:
+            Set-Cookie:
+              description: Separate Set-Cookie headers for access JWT, refresh token and CSRF nonce. Tokens
+                are Secure, HttpOnly and SameSite=Lax. The CSRF nonce is readable by the same-origin frontend.
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /me:
+    get:
+      tags:
+      - Privacy
+      operationId: getMe
+      summary: Get the current account
+      responses:
+        '200':
+          description: Current member profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        default:
+          $ref: '#/components/responses/Unexpected'
+    delete:
+      tags:
+      - Privacy
+      operationId: deleteAccount
+      summary: Request account erasure
+      description: Requires a recently verified OTP session. Revokes access and sessions immediately and queues
+        deletion across stores. Retry before revocation returns the existing receipt.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      responses:
+        '202':
+          description: Access revoked and erasure accepted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Deletion'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /privacy/notice:
+    get:
+      tags:
+      - Privacy
+      operationId: getPrivacyNotice
+      summary: Get the current privacy notice
+      security: []
+      responses:
+        '200':
+          description: Current version and purposes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrivacyNotice'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /me/consents/{purpose}:
+    put:
+      tags:
+      - Privacy
+      operationId: setConsent
+      summary: Grant or withdraw a specific purpose
+      description: Uses the current notice version. Withdrawal blocks further use for that purpose. Withdrawing
+        history schedules saved health records for deletion unless they have a separate permitted retention
+        basis.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      parameters:
+      - name: purpose
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Purpose'
+        description: Consent purpose.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsentUpdate'
+      responses:
+        '200':
+          description: New consent state.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Consent'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /me/consents:
+    get:
+      tags:
+      - Privacy
+      operationId: listConsents
+      summary: Read current consent decisions
+      responses:
+        '200':
+          description: Latest recorded decision per purpose.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Consent'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /intake/safety-screen:
+    post:
+      tags:
+      - Intake
+      operationId: screenIntake
+      summary: Check current emergency signals
+      description: Evaluate positive signals first. An emergency returns immediately before uploads or model
+        calls. If additional context is required, prompt for clarification. A continue result grants a short-lived
+        intake receipt. This route is available before processing consent so emergency guidance remains accessible.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SafetyScreen'
+      responses:
+        '200':
+          description: Emergency, clarification, or receipt.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScreenResult'
+              examples:
+                emergency:
+                  value:
+                    outcome: emergency
+                    disclaimer: MediMatch provides decision support. A clinician should confirm the cause.
+                    action:
+                      urgency: emergency
+                      country: IN
+                      number: '112'
+                      callUri: tel:112
+                      message: Call 112 now.
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '503':
+          $ref: '#/components/responses/Problem503'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /intake/transcriptions:
+    post:
+      tags:
+      - Intake
+      operationId: transcribeSymptoms
+      summary: Produce a transcript for user review
+      description: Accepts supported audio after safety screening and consent checks. External processing requires
+        additional consent. Audio is discarded after processing. The client confirms or edits the transcript
+        before assessment.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - file
+              - screenToken
+              - locale
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: At most 10 MiB and 60 seconds.
+                screenToken:
+                  $ref: '#/components/schemas/ScreenToken'
+                locale:
+                  const: en-IN
+            encoding:
+              file:
+                contentType: audio/webm, audio/mp4, audio/wav
+      responses:
+        '200':
+          description: Unconfirmed transcript.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transcript'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '413':
+          $ref: '#/components/responses/Problem413'
+        '415':
+          $ref: '#/components/responses/Problem415'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '503':
+          $ref: '#/components/responses/Problem503'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /reports:
+    post:
+      tags:
+      - Reports
+      operationId: uploadReport
+      summary: Upload a PDF or image for extraction
+      description: Check safety receipt, consent, signature, size and MIME. Quarantine the file and enqueue
+        extraction. Processing progress is available through the report resource.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - file
+              - kind
+              - screenToken
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: At most 15 MiB. PDFs are limited to 20 pages. The worker enforces additional
+                    image and render limits.
+                kind:
+                  $ref: '#/components/schemas/ReportKind'
+                screenToken:
+                  $ref: '#/components/schemas/ScreenToken'
+            encoding:
+              file:
+                contentType: application/pdf, image/jpeg, image/png
+      responses:
+        '202':
+          description: Quarantined and queued.
+          headers:
+            Location:
+              description: Poll the report resource.
+              schema:
+                type: string
+                format: uri-reference
+            Retry-After:
+              description: Suggested poll interval in seconds while processing.
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '413':
+          $ref: '#/components/responses/Problem413'
+        '415':
+          $ref: '#/components/responses/Problem415'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '503':
+          $ref: '#/components/responses/Problem503'
+        default:
+          $ref: '#/components/responses/Unexpected'
+    get:
+      tags:
+      - History
+      operationId: listReports
+      summary: List reports saved to history
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Saved reports, newest first.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportHistory'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /reports/{reportId}:
+    parameters:
+    - name: reportId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Owner-scoped identifier where applicable.
+    get:
+      tags:
+      - Reports
+      operationId: getReport
+      summary: Read report and extraction status
+      responses:
+        '200':
+          description: Current report state.
+          headers:
+            Retry-After:
+              description: Suggested poll interval in seconds while processing.
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        default:
+          $ref: '#/components/responses/Unexpected'
+    delete:
+      tags:
+      - Reports
+      operationId: deleteReport
+      summary: Delete a report and its dependent results
+      description: Atomically revoke access and queue object deletion. A replay for an already absent resource
+        returns the same status.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      responses:
+        '204':
+          description: Report is no longer accessible.
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /reports/{reportId}/original:
+    get:
+      tags:
+      - Reports
+      operationId: getReportOriginal
+      summary: Download the original report as its owner
+      description: Only after the file clears quarantine. Audit the read and stream the file as an attachment
+        with no-store and nosniff headers.
+      parameters:
+      - name: reportId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Owner-scoped identifier where applicable.
+      responses:
+        '200':
+          description: Private original file.
+          content:
+            application/pdf: {}
+            image/jpeg: {}
+            image/png: {}
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /reports/{reportId}/observations:
+    parameters:
+    - name: reportId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Owner-scoped identifier where applicable.
+    get:
+      tags:
+      - Reports
+      operationId: listObservations
+      summary: Read extracted values for review
+      responses:
+        '200':
+          description: Observations and current revision.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObservationList'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        default:
+          $ref: '#/components/responses/Unexpected'
+    put:
+      tags:
+      - Reports
+      operationId: reviewObservations
+      summary: Confirm, reject, or correct extracted values
+      description: Submit the current revision and one decision for each unreviewed observation (an empty list
+        is valid for a report with no observations). Reject duplicate and foreign identifiers. The server recomputes
+        parsed and normalized fields. Earlier assessments are immutable evidence snapshots or are invalidated
+        if that snapshot cannot be retained.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ObservationReview'
+      responses:
+        '200':
+          description: Reviewed report and next revision.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /assessments:
+    post:
+      tags:
+      - Intake
+      operationId: createAssessment
+      summary: Screen and assess confirmed intake
+      description: Run the current-symptom safety gate synchronously before any suggestion work. A positive
+        signal returns a transient emergency result immediately, without creating an assessment resource.
+        Only non-emergency assessment work can be queued. Report
+        inputs require the current reviewed revision. Runtime checkers validate model evidence, candidate IDs,
+        output wording and urgency.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssessmentInput'
+      responses:
+        '201':
+          description: Terminal result including emergency or insufficient evidence.
+          headers:
+            Location:
+              description: Read the assessment resource when a result was persisted.
+              schema:
+                type: string
+                format: uri-reference
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompletedAssessment'
+              examples:
+                emergency:
+                  value:
+                    assessmentId: bc158a32-dc07-4c51-a207-55d4f0bed912
+                    outcome: emergency
+                    disclaimer: MediMatch provides decision support. A clinician should confirm the cause.
+                    action:
+                      urgency: emergency
+                      country: IN
+                      number: '112'
+                      callUri: tel:112
+                      message: Call 112 now.
+        '202':
+          description: Non-emergency work queued.
+          headers:
+            Location:
+              description: Poll the assessment resource.
+              schema:
+                type: string
+                format: uri-reference
+            Retry-After:
+              description: Suggested poll interval in seconds while processing.
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PendingAssessment'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '503':
+          $ref: '#/components/responses/Problem503'
+        default:
+          $ref: '#/components/responses/Unexpected'
+    get:
+      tags:
+      - History
+      operationId: listAssessments
+      summary: List assessments saved to history
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Saved assessments, newest first.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentHistory'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /assessments/{assessmentId}:
+    parameters:
+    - name: assessmentId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Owner-scoped identifier where applicable.
+    get:
+      tags:
+      - Intake
+      operationId: getAssessment
+      summary: Read assessment status or result
+      responses:
+        '200':
+          description: Latest assessment result.
+          headers:
+            Retry-After:
+              description: Suggested poll interval in seconds while processing.
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentResult'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        default:
+          $ref: '#/components/responses/Unexpected'
+    delete:
+      tags:
+      - History
+      operationId: deleteAssessment
+      summary: Delete a saved or process-only assessment
+      security:
+      - AccessCookie: []
+        Csrf: []
+      responses:
+        '204':
+          description: Assessment is no longer accessible.
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /me/trends:
+    get:
+      tags:
+      - History
+      operationId: getTrends
+      summary: Read comparable observations grouped by test and unit
+      description: Return confirmed or corrected exact numeric values with known dates from saved reports.
+        Keep incompatible specimens or units in separate series.
+      parameters:
+      - name: testCode
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 160
+        description: Canonical analyte code.
+      - $ref: '#/components/parameters/From'
+      - $ref: '#/components/parameters/To'
+      responses:
+        '200':
+          description: Comparable time series.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrendResponse'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /directory/localities:
+    get:
+      tags:
+      - Directory
+      operationId: searchLocalities
+      summary: Resolve a place or six-digit PIN code in India
+      description: Return district and state or union territory labels for disambiguation. A local snapshot
+        can serve a degraded lookup when the geocoder is unavailable.
+      security: []
+      parameters:
+      - name: q
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 2
+          maxLength: 100
+        description: City, village, area or PIN code; omit street-level personal addresses.
+      responses:
+        '200':
+          description: Ranked locality candidates.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocalityList'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '503':
+          $ref: '#/components/responses/Problem503'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /directory/specialties:
+    get:
+      tags:
+      - Directory
+      operationId: listSpecialties
+      summary: List allowed specialty filters
+      security: []
+      responses:
+        '200':
+          description: Approved routing taxonomy.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Specialty'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /directory/search:
+    post:
+      tags:
+      - Directory
+      operationId: searchDirectory
+      summary: Find doctors and facilities within 1–50 km anywhere in India
+      description: Public read-only lookup with optional member context. Exact coordinates stay out of logs
+        and persisted history. Uses straight-line distance. Unknown values sort last. Filters that require
+        a missing value do not match that listing. Provider failures are represented separately from empty
+        results. Google-derived details are transient. Cursors are signed, expire and bind to the original
+        criteria. Without a valid CSRF nonce, run as a guest and skip user-linked analytics.
+      security:
+      - {}
+      - AccessCookie: []
+        Csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DirectoryQuery'
+            examples:
+              byCoordinate:
+                value:
+                  center:
+                    kind: coordinate
+                    coordinates:
+                      latitude: 26.1445
+                      longitude: 91.7362
+                  radiusKm: 10
+                  listingType: hospital
+                  sort: distance
+      responses:
+        '200':
+          description: Directory entries and coverage status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DirectoryPage'
+              examples:
+                sparseCoverage:
+                  value:
+                    centerLabel: Selected location, Assam
+                    radiusKm: 10
+                    outcome: no_filter_matches
+                    coverage: partial
+                    mapMode: independent
+                    sources:
+                    - source: osm
+                      status: snapshot
+                      dataAsOf: '2026-11-20T00:00:00Z'
+                      attribution: © OpenStreetMap contributors
+                    items: []
+                    nextCursor: null
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '503':
+          $ref: '#/components/responses/Problem503'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /directory/listings/{listingId}:
+    get:
+      tags:
+      - Directory
+      operationId: getListingDetails
+      summary: Read details and available attributed reviews
+      description: Populate individual doctor details only from approved clinician sources. Facility ratings
+        and reviews remain attached to the facility. A detail request without a search center reports a null
+        distance.
+      security: []
+      parameters:
+      - name: listingId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 160
+        description: Opaque facility or doctor-at-practice ID.
+      responses:
+        '200':
+          description: Details from permitted sources.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListingDetails'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '503':
+          $ref: '#/components/responses/Problem503'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /feedback:
+    post:
+      tags:
+      - Feedback
+      operationId: submitFeedback
+      summary: Submit product or safety feedback
+      description: An assessment reference must belong to the member. Treat any optional comment as private
+        user data.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackInput'
+      responses:
+        '201':
+          description: Feedback received.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /admin/doctors:
+    get:
+      tags:
+      - Admin
+      operationId: listAdminDoctors
+      summary: List managed doctor profiles
+      description: Requires the directory_admin role and an MFA-verified session.
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Directory records, including drafts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminDoctorPage'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        default:
+          $ref: '#/components/responses/Unexpected'
+    post:
+      tags:
+      - Admin
+      operationId: createDoctor
+      summary: Create a sourced doctor profile
+      description: Requires admin MFA. New credentials enter review. Profiles can be published only after the
+        required checks succeed.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DoctorWrite'
+      responses:
+        '201':
+          description: Doctor profile created.
+          headers:
+            Location:
+              description: Edit the doctor resource.
+              schema:
+                type: string
+                format: uri-reference
+            ETag:
+              description: Strong version token for concurrent directory edits.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminDoctor'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /admin/doctors/{doctorId}:
+    parameters:
+    - name: doctorId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Owner-scoped identifier where applicable.
+    get:
+      tags:
+      - Admin
+      operationId: getAdminDoctor
+      summary: Read a managed doctor profile
+      description: Requires the directory_admin role and an MFA-verified session.
+      responses:
+        '200':
+          description: Directory record and credential decisions.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminDoctor'
+          headers:
+            ETag:
+              description: Strong version token for concurrent directory edits.
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        default:
+          $ref: '#/components/responses/Unexpected'
+    put:
+      tags:
+      - Admin
+      operationId: updateDoctor
+      summary: Replace a managed doctor profile
+      description: Requires admin MFA and the current entity tag. Changing a credential or its evidence resets
+        its review and can unpublish the profile. Unchanged reviews carry forward.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      parameters:
+      - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DoctorWrite'
+      responses:
+        '200':
+          description: Updated profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminDoctor'
+          headers:
+            ETag:
+              description: Strong version token for concurrent directory edits.
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '412':
+          $ref: '#/components/responses/Problem412'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        default:
+          $ref: '#/components/responses/Unexpected'
+    delete:
+      tags:
+      - Admin
+      operationId: withdrawDoctor
+      summary: Unpublish a doctor profile
+      description: Requires the directory_admin role and an MFA-verified session.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      parameters:
+      - $ref: '#/components/parameters/IfMatch'
+      responses:
+        '204':
+          description: Profile is unpublished.
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '412':
+          $ref: '#/components/responses/Problem412'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /admin/analytics:
+    get:
+      tags:
+      - Admin
+      operationId: getAdminAnalytics
+      summary: Read aggregate operational metrics
+      description: Requires the directory_admin role and an MFA-verified session. Returns operational totals
+        only, with a maximum interval of 90 days.
+      parameters:
+      - $ref: '#/components/parameters/From'
+      - $ref: '#/components/parameters/To'
+      responses:
+        '200':
+          description: Aggregate counts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DirectoryAnalytics'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /admin/directory-issues:
+    get:
+      tags: [Admin]
+      operationId: listDirectoryIssues
+      summary: List recent encrypted directory corrections for MFA-verified admins
+      responses:
+        '200':
+          description: Recent directory corrections.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DirectoryIssue'
+  /admin/directory-issues/{issue_id}:
+    post:
+      tags: [Admin]
+      operationId: reviewDirectoryIssue
+      summary: Resolve or dismiss a directory correction
+      parameters:
+      - name: issue_id
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: {type: string, enum: [resolved, dismissed]}
+      responses:
+        '200':
+          description: Review saved.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [id, status]
+                properties:
+                  id: {type: string, format: uuid}
+                  status: {type: string, enum: [resolved, dismissed]}
+  /auth/admin/mfa:
+    post:
+      tags:
+      - Auth
+      operationId: verifyAdminMfa
+      summary: Verify the administrator's second factor
+      description: Requires a directory admin account with TOTP provisioned out of band. Checks attempt limits
+        and rejects reused codes. Rotates the session and issues a short-lived elevated access JWT.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyMfa'
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          headers:
+            Set-Cookie:
+              description: Separate Set-Cookie headers for access JWT, refresh token and CSRF nonce. Tokens
+                are Secure, HttpOnly and SameSite=Lax. The CSRF nonce is readable by the same-origin frontend.
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '412':
+          $ref: '#/components/responses/Problem412'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /admin/doctors/{doctorId}/credential-review:
+    post:
+      tags:
+      - Admin
+      operationId: reviewDoctorCredential
+      summary: Record a manual credential verification
+      description: Requires admin MFA and current entity tag. The reviewer matches council, registration number,
+        person and source evidence before recording a decision. Verification time and reviewer identity are
+        set by the server.
+      security:
+      - AccessCookie: []
+        Csrf: []
+      parameters:
+      - name: doctorId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmCredential'
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminDoctor'
+          headers:
+            ETag:
+              description: Strong version token for concurrent directory edits.
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '412':
+          $ref: '#/components/responses/Problem412'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /admin/facilities:
+    get:
+      tags:
+      - Admin
+      operationId: listAdminFacilities
+      summary: Find a stored facility to link to a practice
+      description: Requires admin MFA. Returns facilities from durable, permitted sources only.
+      parameters:
+      - name: q
+        in: query
+        schema:
+          type: string
+          minLength: 2
+          maxLength: 100
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FacilityOptions'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '412':
+          $ref: '#/components/responses/Problem412'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /directory/care-needs:
+    get:
+      tags:
+      - Directory
+      operationId: listCareNeeds
+      summary: Find a supported care need by name or alias
+      description: Returns controlled care needs such as cancer care and heart surgery. Do not send report
+        contents or raw symptoms here.
+      security: []
+      parameters:
+      - name: q
+        in: query
+        schema:
+          type: string
+          minLength: 2
+          maxLength: 80
+      responses:
+        '200':
+          description: Matching sourced entries.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CareNeeds'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /directory/specialist-centers:
+    get:
+      tags:
+      - Directory
+      operationId: searchSpecialistCenters
+      summary: Find sourced specialist centers and clinicians across India
+      description: Supply exactly one of need and specialtyCode. Coordinates, distance and radius are not used.
+        Returns dated capability or practice evidence. Dedicated departments and specialist campuses appear first.
+        The NABH filter requires a current certificate in the selected specialty. Facility filters use sourced hospital records only.
+      security: []
+      parameters:
+      - name: need
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 80
+      - name: specialtyCode
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 160
+      - name: listingType
+        in: query
+        schema:
+          type: string
+          enum:
+          - all
+          - hospital
+          - doctor
+          default: all
+      - name: state
+        in: query
+        schema: {type: string, minLength: 1, maxLength: 100}
+      - name: city
+        in: query
+        schema: {type: string, minLength: 1, maxLength: 100}
+      - name: pinCode
+        in: query
+        schema: {type: string, pattern: '^[1-9][0-9]{5}$'}
+      - name: ownership
+        in: query
+        schema: {type: string, enum: [government, private]}
+      - name: nabhOnly
+        in: query
+        schema: {type: boolean, default: false}
+      - name: pmjayOnly
+        in: query
+        schema: {type: boolean, default: false}
+      - name: emergencyOnly
+        in: query
+        schema: {type: boolean, default: false}
+      responses:
+        '200':
+          description: Matching sourced entries.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NationalDirectory'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '503':
+          $ref: '#/components/responses/Problem503'
+        default:
+          $ref: '#/components/responses/Unexpected'
+components:
+  securitySchemes:
+    AccessCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-mm_access
+      description: Short-lived JWT in a Secure HttpOnly cookie.
+    RefreshCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-mm_refresh
+      description: Rotating refresh token in a Secure HttpOnly cookie.
+    Csrf:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+      description: Session-bound nonce from the same-origin CSRF cookie. The server validates Origin on authenticated
+        writes.
+  parameters:
+    Cursor:
+      name: cursor
+      in: query
+      schema:
+        $ref: '#/components/schemas/Cursor'
+      description: Opaque cursor returned in the prior page.
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 50
+        default: 20
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 128
+        pattern: ^[A-Za-z0-9_.:-]+$
+      description: Scoped by account and operation. The same key and logical payload replay the original response.
+        A different payload returns 409.
+    From:
+      name: from
+      in: query
+      schema:
+        type: string
+        format: date
+      description: Inclusive start date.
+    To:
+      name: to
+      in: query
+      schema:
+        type: string
+        format: date
+      description: Inclusive end date.
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 3
+      description: Current strong ETag of the doctor profile.
+  responses:
+    Problem400:
+      description: Malformed request.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Problem401:
+      description: Missing or invalid session or verification code.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Problem403:
+      description: Origin, CSRF, role, consent or safety receipt requirements were not met.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Problem404:
+      description: Resource is unavailable to this caller.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Problem409:
+      description: Current state, document revision, notice version or idempotency conflict.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Problem412:
+      description: Entity tag does not match the current profile.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Problem413:
+      description: File exceeds the accepted limit.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Problem415:
+      description: File type or signature is unsupported.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Problem422:
+      description: Request values fail validation.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Problem429:
+      description: Rate limit exceeded.
+      headers:
+        Retry-After:
+          description: Backoff in seconds where available.
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Problem503:
+      description: A required service is temporarily unavailable.
+      headers:
+        Retry-After:
+          description: Backoff in seconds where available.
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unexpected:
+      description: Unexpected error, reported without request content.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    ConfigStatus:
+      type: object
+      additionalProperties:
+        type: string
+        enum: [SET, MISSING, INVALID]
+    DirectoryIssue:
+      type: object
+      additionalProperties: false
+      required: [id, comment, status, createdAt]
+      properties:
+        id: {type: string, format: uuid}
+        comment: {type: string}
+        status: {type: string, enum: [open, resolved, dismissed]}
+        createdAt: {type: string, format: date-time}
+    Problem:
+      type: object
+      additionalProperties: false
+      required:
+      - type
+      - title
+      - status
+      - code
+      - requestId
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+          minLength: 1
+          maxLength: 160
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        code:
+          type: string
+          pattern: ^[a-z][a-z0-9_]*$
+        detail:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        requestId:
+          type: string
+          format: uuid
+        invalidFields:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - pointer
+            - code
+            properties:
+              pointer:
+                type: string
+              code:
+                type: string
+                minLength: 1
+                maxLength: 160
+      description: RFC 9457 problem details. Messages and invalid-field pointers contain no sensitive inputs.
+    RequestOtp:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+    OtpChallenge:
+      type: object
+      additionalProperties: false
+      required:
+      - challengeId
+      properties:
+        challengeId:
+          type: string
+          format: uuid
+    VerifyOtp:
+      type: object
+      additionalProperties: false
+      required:
+      - challengeId
+      - code
+      properties:
+        challengeId:
+          type: string
+          format: uuid
+        code:
+          type: string
+          pattern: ^[0-9]{6}$
+    User:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - email
+      - locale
+      - role
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        locale:
+          type: string
+          enum:
+          - en-IN
+        role:
+          type: string
+          enum:
+          - member
+          - directory_admin
+    PrivacyNotice:
+      type: object
+      additionalProperties: false
+      required:
+      - version
+      - url
+      - locale
+      - purposes
+      properties:
+        version:
+          type: string
+          minLength: 1
+          maxLength: 160
+        url:
+          type: string
+          format: uri
+        locale:
+          type: string
+          enum:
+          - en-IN
+        purposes:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - purpose
+            - description
+            properties:
+              purpose:
+                $ref: '#/components/schemas/Purpose'
+              description:
+                type: string
+                minLength: 1
+                maxLength: 1000
+          minItems: 1
+    Purpose:
+      type: string
+      enum:
+      - intake_processing
+      - history
+      - external_processing
+    ConsentUpdate:
+      type: object
+      additionalProperties: false
+      required:
+      - noticeVersion
+      - granted
+      properties:
+        noticeVersion:
+          type: string
+          minLength: 1
+          maxLength: 160
+        granted:
+          type: boolean
+    Consent:
+      type: object
+      additionalProperties: false
+      required:
+      - purpose
+      - noticeVersion
+      - granted
+      - recordedAt
+      properties:
+        purpose:
+          $ref: '#/components/schemas/Purpose'
+        noticeVersion:
+          type: string
+          minLength: 1
+          maxLength: 160
+        granted:
+          type: boolean
+        recordedAt:
+          type: string
+          format: date-time
+    SafetyScreen:
+      type: object
+      additionalProperties: false
+      required:
+      - locale
+      - answers
+      properties:
+        locale:
+          type: string
+          enum:
+          - en-IN
+        answers:
+          type: object
+          additionalProperties: false
+          required:
+          - chestPain
+          - strokeSigns
+          - severeBleeding
+          - selfHarm
+          properties:
+            chestPain:
+              $ref: '#/components/schemas/SafetyAnswer'
+            strokeSigns:
+              $ref: '#/components/schemas/SafetyAnswer'
+            severeBleeding:
+              $ref: '#/components/schemas/SafetyAnswer'
+            selfHarm:
+              $ref: '#/components/schemas/SafetyAnswer'
+    SafetyAnswer:
+      type: string
+      enum:
+      - 'yes'
+      - 'no'
+      - unsure
+    EmergencyWarningSign:
+      type: string
+      enum:
+      - chestPain
+      - strokeSigns
+      - severeBleeding
+      - selfHarm
+      - breathingDifficulty
+    EmergencyAction:
+      type: object
+      additionalProperties: false
+      required:
+      - urgency
+      - country
+      - number
+      - callUri
+      - message
+      properties:
+        urgency:
+          const: emergency
+          type: string
+        country:
+          const: IN
+          type: string
+        number:
+          const: '112'
+          type: string
+        callUri:
+          const: tel:112
+          type: string
+        message:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        warningSigns:
+          description: Warning signs that triggered the emergency action. These are screening signals, not diagnoses.
+          type: array
+          minItems: 1
+          maxItems: 5
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/EmergencyWarningSign'
+    ScreenEmergency:
+      type: object
+      additionalProperties: false
+      required:
+      - outcome
+      - action
+      - disclaimer
+      properties:
+        outcome:
+          const: emergency
+          type: string
+        action:
+          $ref: '#/components/schemas/EmergencyAction'
+        disclaimer:
+          const: MediMatch provides decision support. A clinician should confirm the cause.
+          type: string
+    ScreenClear:
+      type: object
+      additionalProperties: false
+      required:
+      - outcome
+      - screenToken
+      - expiresAt
+      properties:
+        outcome:
+          const: continue
+          type: string
+        screenToken:
+          type: string
+          minLength: 20
+          maxLength: 2048
+        expiresAt:
+          type: string
+          format: date-time
+    ScreenClarify:
+      type: object
+      additionalProperties: false
+      required:
+      - outcome
+      - message
+      - disclaimer
+      properties:
+        outcome:
+          const: clarify
+          type: string
+        message:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        disclaimer:
+          const: MediMatch provides decision support. A clinician should confirm the cause.
+          type: string
+    ScreenResult:
+      oneOf:
+      - $ref: '#/components/schemas/ScreenEmergency'
+      - $ref: '#/components/schemas/ScreenClear'
+      - $ref: '#/components/schemas/ScreenClarify'
+    Transcript:
+      type: object
+      additionalProperties: false
+      required:
+      - text
+      - locale
+      - requiresConfirmation
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 6000
+        locale:
+          type: string
+          enum:
+          - en-IN
+        requiresConfirmation:
+          const: true
+          type: boolean
+    ReportKind:
+      type: string
+      enum:
+      - lab_report
+      - prescription
+      - discharge_summary
+      - other
+    Report:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - kind
+      - mediaType
+      - status
+      - revision
+      - createdAt
+      - collectedOn
+      - expiresAt
+      - failureCode
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/ReportKind'
+        mediaType:
+          type: string
+          enum:
+          - application/pdf
+          - image/jpeg
+          - image/png
+        status:
+          type: string
+          enum:
+          - quarantined
+          - processing
+          - needs_review
+          - ready
+          - failed
+        revision:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        collectedOn:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+        expiresAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        failureCode:
+          anyOf:
+          - type: string
+            enum:
+            - unsafe_file
+            - unreadable
+            - limits_exceeded
+            - processing_unavailable
+          - type: 'null'
+    Observation:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - testName
+      - testCode
+      - specimenCode
+      - rawValue
+      - numericValue
+      - relation
+      - rawUnit
+      - referenceText
+      - referenceLow
+      - referenceHigh
+      - rawAbnormalFlag
+      - abnormalFlag
+      - sourcePage
+      - observedOn
+      - confirmation
+      properties:
+        id:
+          type: string
+          format: uuid
+        testName:
+          type: string
+          minLength: 1
+          maxLength: 160
+        testCode:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        specimenCode:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        rawValue:
+          type: string
+          minLength: 1
+          maxLength: 160
+        numericValue:
+          anyOf:
+          - type: string
+            pattern: ^-?[0-9]+(?:\.[0-9]+)?$
+            description: Base-10 decimal encoded as a string to preserve precision.
+          - type: 'null'
+        relation:
+          anyOf:
+          - type: string
+            enum:
+            - '='
+            - <
+            - <=
+            - '>'
+            - '>='
+          - type: 'null'
+        rawUnit:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        referenceText:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 1000
+          - type: 'null'
+        referenceLow:
+          anyOf:
+          - type: string
+            pattern: ^-?[0-9]+(?:\.[0-9]+)?$
+            description: Base-10 decimal encoded as a string to preserve precision.
+          - type: 'null'
+        referenceHigh:
+          anyOf:
+          - type: string
+            pattern: ^-?[0-9]+(?:\.[0-9]+)?$
+            description: Base-10 decimal encoded as a string to preserve precision.
+          - type: 'null'
+        rawAbnormalFlag:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        abnormalFlag:
+          type: string
+          enum:
+          - low
+          - normal
+          - high
+          - critical
+          - abnormal
+          - unknown
+        sourcePage:
+          type: integer
+          minimum: 1
+        observedOn:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+        confirmation:
+          type: string
+          enum:
+          - unreviewed
+          - confirmed
+          - corrected
+          - rejected
+    ObservationList:
+      type: object
+      additionalProperties: false
+      required:
+      - revision
+      - items
+      properties:
+        revision:
+          type: integer
+          minimum: 1
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Observation'
+    ObservationReview:
+      type: object
+      additionalProperties: false
+      required:
+      - revision
+      - items
+      properties:
+        revision:
+          type: integer
+          minimum: 1
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ObservationDecision'
+          maxItems: 500
+    AcceptObservation:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - action
+      properties:
+        id:
+          type: string
+          format: uuid
+        action:
+          type: string
+          enum:
+          - confirm
+          - reject
+    CorrectObservation:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - action
+      - values
+      properties:
+        id:
+          type: string
+          format: uuid
+        action:
+          const: correct
+          type: string
+        values:
+          type: object
+          additionalProperties: false
+          required:
+          - testName
+          - rawValue
+          - rawUnit
+          - referenceText
+          - rawAbnormalFlag
+          - observedOn
+          properties:
+            testName:
+              type: string
+              minLength: 1
+              maxLength: 160
+            rawValue:
+              type: string
+              minLength: 1
+              maxLength: 160
+            rawUnit:
+              anyOf:
+              - type: string
+                minLength: 1
+                maxLength: 160
+              - type: 'null'
+            referenceText:
+              anyOf:
+              - type: string
+                minLength: 1
+                maxLength: 1000
+              - type: 'null'
+            rawAbnormalFlag:
+              anyOf:
+              - type: string
+                minLength: 1
+                maxLength: 160
+              - type: 'null'
+            observedOn:
+              anyOf:
+              - type: string
+                format: date
+              - type: 'null'
+    ObservationDecision:
+      oneOf:
+      - $ref: '#/components/schemas/AcceptObservation'
+      - $ref: '#/components/schemas/CorrectObservation'
+    PatternContext:
+      type: object
+      additionalProperties: false
+      required: [ageYears, sex, duration, risks]
+      properties:
+        ageYears: {type: integer, minimum: 0, maximum: 120}
+        sex: {type: string, enum: [female, male, unspecified]}
+        duration: {type: string, enum: [under_2_days, 2_to_14_days, over_2_weeks, unknown]}
+        risks:
+          type: array
+          minItems: 1
+          maxItems: 9
+          items: {type: string, enum: [fever, flank_pain, blood, pregnancy, diabetes, discharge, rapid_worsening, unknown, none]}
+    Symptoms:
+      type: object
+      additionalProperties: false
+      required:
+      - text
+      - source
+      properties:
+        context: {$ref: '#/components/schemas/PatternContext'}
+        externalExtraction: {type: boolean, default: false}
+        text:
+          type: string
+          minLength: 1
+          maxLength: 6000
+        source:
+          type: string
+          enum:
+          - typed
+          - confirmed_voice
+    AssessmentInput:
+      oneOf:
+      - $ref: '#/components/schemas/SymptomsIntake'
+      - $ref: '#/components/schemas/ReportIntake'
+      - $ref: '#/components/schemas/CombinedIntake'
+    SymptomsIntake:
+      type: object
+      additionalProperties: false
+      required:
+      - inputKind
+      - symptoms
+      - screenToken
+      - locale
+      properties:
+        inputKind:
+          const: symptoms
+          type: string
+        symptoms:
+          $ref: '#/components/schemas/Symptoms'
+        screenToken:
+          $ref: '#/components/schemas/ScreenToken'
+        locale:
+          type: string
+          enum:
+          - en-IN
+    ReportIntake:
+      type: object
+      additionalProperties: false
+      required:
+      - inputKind
+      - reportId
+      - reportRevision
+      - screenToken
+      - locale
+      properties:
+        inputKind:
+          const: report
+          type: string
+        reportId:
+          type: string
+          format: uuid
+        reportRevision:
+          type: integer
+          minimum: 1
+        screenToken:
+          $ref: '#/components/schemas/ScreenToken'
+        locale:
+          type: string
+          enum:
+          - en-IN
+    CombinedIntake:
+      type: object
+      additionalProperties: false
+      required:
+      - inputKind
+      - reportId
+      - reportRevision
+      - symptoms
+      - screenToken
+      - locale
+      properties:
+        inputKind:
+          const: combined
+          type: string
+        reportId:
+          type: string
+          format: uuid
+        reportRevision:
+          type: integer
+          minimum: 1
+        symptoms:
+          $ref: '#/components/schemas/Symptoms'
+        screenToken:
+          $ref: '#/components/schemas/ScreenToken'
+        locale:
+          type: string
+          enum:
+          - en-IN
+    ScreenToken:
+      type: string
+      minLength: 20
+      maxLength: 2048
+      description: Expiring, subject-bound safety screen receipt. The server screens submitted input independently.
+    EmergencyAssessment:
+      type: object
+      additionalProperties: false
+      required:
+      - assessmentId
+      - disclaimer
+      - outcome
+      - action
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+        disclaimer:
+          const: MediMatch provides decision support. A clinician should confirm the cause.
+          type: string
+        outcome:
+          const: emergency
+          type: string
+        action:
+          $ref: '#/components/schemas/EmergencyAction'
+    PendingAssessment:
+      type: object
+      additionalProperties: false
+      required:
+      - assessmentId
+      - disclaimer
+      - outcome
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+        disclaimer:
+          const: MediMatch provides decision support. A clinician should confirm the cause.
+          type: string
+        outcome:
+          const: pending
+          type: string
+    UnavailableAssessment:
+      type: object
+      additionalProperties: false
+      required:
+      - assessmentId
+      - disclaimer
+      - outcome
+      - message
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+        disclaimer:
+          const: MediMatch provides decision support. A clinician should confirm the cause.
+          type: string
+        outcome:
+          const: unavailable
+          type: string
+        message:
+          type: string
+          minLength: 1
+          maxLength: 1000
+    EducationalTopic:
+      type: string
+      enum:
+      - nasal_symptoms
+      - sore_throat
+      - cough
+      - headache
+      - skin_rash
+      - urine_leakage
+    CareNavigation:
+      type: object
+      additionalProperties: false
+      required: [specialty, reasoning, sourceUrl]
+      properties:
+        specialty:
+          $ref: '#/components/schemas/Specialty'
+        reasoning:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        sourceUrl:
+          type: string
+          format: uri
+          pattern: '^https://'
+    InsufficientAssessment:
+      type: object
+      additionalProperties: false
+      required:
+      - assessmentId
+      - disclaimer
+      - outcome
+      - reason
+      - message
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+        disclaimer:
+          const: MediMatch provides decision support. A clinician should confirm the cause.
+          type: string
+        outcome:
+          const: insufficient
+          type: string
+        reason:
+          type: string
+          enum:
+          - missing_context
+          - ambiguous_signal
+          - unsupported_language
+          - unsupported_findings
+        message:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        followUpGroup: {type: string, enum: [urinary, pelvic, gut, airway, cardiac, skin, joint, neuro, ear, eye, child, metabolic, mental]}
+        careNavigation:
+          description: A type of doctor to contact for review. This field describes a service and supplies no diagnosis or urgency estimate.
+          $ref: '#/components/schemas/CareNavigation'
+        educationalTopics:
+          description: General reading topics mentioned in the input. They neither establish a diagnosis nor indicate urgency.
+          type: array
+          minItems: 1
+          maxItems: 6
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/EducationalTopic'
+    SuggestionsAssessment:
+      type: object
+      additionalProperties: false
+      required:
+      - assessmentId
+      - disclaimer
+      - outcome
+      - urgency
+      - specialty
+      - questions
+      - suggestions
+      properties:
+        followUpQuestions:
+          type: array
+          items: {type: string}
+          maxItems: 3
+        engineVersion: {type: string}
+        latencyMs: {type: number}
+        assessmentId:
+          type: string
+          format: uuid
+        disclaimer:
+          const: MediMatch provides decision support. A clinician should confirm the cause.
+          type: string
+        outcome:
+          const: suggestions
+          type: string
+        patternDetails:
+          type: object
+          additionalProperties: false
+          required: [tests, redFlags, concerns, advice]
+          properties:
+            tests: {type: string}
+            redFlags: {type: string}
+            concerns: {type: array, items: {type: string}}
+            advice: {type: string}
+        syntheticExample:
+          description: The assessment demonstrates a predefined synthetic case.
+          const: true
+          type: boolean
+        urgency:
+          type: string
+          enum:
+          - same_day
+          - within_24_48_hours
+          - routine
+        specialty:
+          $ref: '#/components/schemas/Specialty'
+        questions:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 1000
+          minItems: 1
+          maxItems: 10
+        suggestions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Suggestion'
+          minItems: 1
+          maxItems: 5
+    AssessmentResult:
+      oneOf:
+      - $ref: '#/components/schemas/EmergencyAssessment'
+      - $ref: '#/components/schemas/PendingAssessment'
+      - $ref: '#/components/schemas/UnavailableAssessment'
+      - $ref: '#/components/schemas/InsufficientAssessment'
+      - $ref: '#/components/schemas/SuggestionsAssessment'
+    Specialty:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - name
+      properties:
+        inferred: {type: boolean}
+        matchedText: {type: [string, 'null']}
+        code:
+          type: string
+          minLength: 1
+          maxLength: 160
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Evidence strength for a directory tag, not clinical quality or diagnosis probability.
+        evidence:
+          $ref: '#/components/schemas/FieldSource'
+    Suggestion:
+      type: object
+      additionalProperties: false
+      required:
+      - rank
+      - conditionId
+      - name
+      - specialty
+      - evidenceStrength
+      - reasoning
+      - evidence
+      properties:
+        matchScore: {type: number, minimum: 0, maximum: 1}
+        requiresClinicalReview: {type: boolean}
+        rank:
+          type: integer
+          minimum: 1
+          maximum: 5
+        conditionId:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        specialty:
+          $ref: '#/components/schemas/Specialty'
+        evidenceStrength:
+          type: string
+          enum:
+          - limited
+          - moderate
+          - strong
+        reasoning:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        sourceUrl:
+          type: string
+          format: uri
+          pattern: '^https://'
+          maxLength: 2048
+        evidence:
+          type: array
+          items:
+            $ref: '#/components/schemas/Evidence'
+          minItems: 1
+          maxItems: 20
+    Evidence:
+      oneOf:
+      - $ref: '#/components/schemas/ObservationEvidence'
+      - $ref: '#/components/schemas/SymptomEvidence'
+    ObservationEvidence:
+      type: object
+      additionalProperties: false
+      required:
+      - kind
+      - observationId
+      properties:
+        kind:
+          const: observation
+          type: string
+        observationId:
+          type: string
+          format: uuid
+    SymptomEvidence:
+      type: object
+      additionalProperties: false
+      required:
+      - kind
+      - evidenceId
+      - description
+      properties:
+        kind:
+          const: symptom
+          type: string
+        evidenceId:
+          type: string
+          minLength: 1
+          maxLength: 160
+        description:
+          type: string
+          minLength: 1
+          maxLength: 1000
+    Coordinate:
+      type: object
+      additionalProperties: false
+      required:
+      - latitude
+      - longitude
+      properties:
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+    Locality:
+      type: object
+      additionalProperties: false
+      required:
+      - lookupId
+      - label
+      - district
+      - stateOrUnionTerritory
+      - pinCode
+      properties:
+        lookupId:
+          type: string
+          minLength: 1
+          maxLength: 160
+        label:
+          type: string
+          minLength: 1
+          maxLength: 160
+        district:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        stateOrUnionTerritory:
+          type: string
+          minLength: 1
+          maxLength: 160
+        pinCode:
+          anyOf:
+          - type: string
+            pattern: ^[1-9][0-9]{5}$
+          - type: 'null'
+    LocalityList:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Locality'
+          maxItems: 20
+    SearchCenter:
+      oneOf:
+      - $ref: '#/components/schemas/LocalityCenter'
+      - $ref: '#/components/schemas/CoordinateCenter'
+    LocalityCenter:
+      type: object
+      additionalProperties: false
+      required:
+      - kind
+      - lookupId
+      properties:
+        kind:
+          const: locality
+          type: string
+        lookupId:
+          type: string
+          minLength: 1
+          maxLength: 160
+    CoordinateCenter:
+      type: object
+      additionalProperties: false
+      required:
+      - kind
+      - coordinates
+      properties:
+        kind:
+          const: coordinate
+          type: string
+        coordinates:
+          $ref: '#/components/schemas/Coordinate'
+    DirectoryFilters:
+      type: object
+      additionalProperties: false
+      required: []
+      properties:
+        specialtyCode:
+          type: string
+          minLength: 1
+          maxLength: 160
+        minRating:
+          type: number
+          minimum: 0
+          maximum: 5
+        minYearsExperience:
+          type: integer
+          minimum: 0
+        maxFeeMinorUnits:
+          type: integer
+          minimum: 0
+        openNow:
+          type: boolean
+        gender:
+          type: string
+          minLength: 1
+          maxLength: 160
+        language:
+          type: string
+          minLength: 1
+          maxLength: 160
+    DirectoryQuery:
+      type: object
+      additionalProperties: false
+      required:
+      - center
+      - radiusKm
+      properties:
+        center:
+          $ref: '#/components/schemas/SearchCenter'
+        radiusKm:
+          type: integer
+          minimum: 1
+          maximum: 50
+        listingType:
+          type: string
+          enum:
+          - all
+          - doctor
+          - hospital
+          - clinic
+        filters:
+          $ref: '#/components/schemas/DirectoryFilters'
+        sort:
+          type: string
+          enum:
+          - recommended
+          - distance
+          - rating
+          - experience
+          - fee
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+        cursor:
+          $ref: '#/components/schemas/Cursor'
+    Cursor:
+      type: string
+      minLength: 1
+      maxLength: 2048
+    DirectoryPage:
+      type: object
+      additionalProperties: false
+      required:
+      - centerLabel
+      - radiusKm
+      - outcome
+      - coverage
+      - mapMode
+      - sources
+      - items
+      - nextCursor
+      properties:
+        centerLabel:
+          type: string
+          minLength: 1
+          maxLength: 160
+        radiusKm:
+          type: integer
+          minimum: 1
+          maximum: 50
+        requestedRadiusKm:
+          type: integer
+          minimum: 1
+          maximum: 50
+        outcome:
+          type: string
+          enum:
+          - matches
+          - no_listings
+          - no_filter_matches
+          - sources_unavailable
+        coverage:
+          type: string
+          enum:
+          - partial
+          - unavailable
+        mapMode:
+          type: string
+          enum:
+          - google
+          - independent
+          - list_only
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceStatus'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Listing'
+          maxItems: 50
+        nextCursor:
+          anyOf:
+          - $ref: '#/components/schemas/Cursor'
+          - type: 'null'
+    SourceStatus:
+      type: object
+      additionalProperties: false
+      required:
+      - source
+      - status
+      - dataAsOf
+      - attribution
+      properties:
+        source:
+          type: string
+          enum:
+          - google_places
+          - osm
+          - clinic_partner
+          - official
+        status:
+          type: string
+          enum:
+          - live
+          - snapshot
+          - unavailable
+          - quota_exceeded
+          - not_requested
+        dataAsOf:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        attribution:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+    FieldSource:
+      type: object
+      additionalProperties: false
+      required: [source, url, checkedOn]
+      properties:
+        source: {type: string}
+        url: {type: [string, 'null'], format: uri}
+        checkedOn: {type: [string, 'null'], format: date}
+    CareTeamMember:
+      type: object
+      additionalProperties: false
+      required: [name, specialtyCode, sourceUrl, checkedOn]
+      properties:
+        name: {type: string}
+        specialtyCode: {type: string}
+        sourceUrl: {type: string, format: uri}
+        checkedOn: {type: string, format: date}
+    Listing:
+      oneOf:
+      - $ref: '#/components/schemas/FacilityListing'
+      - $ref: '#/components/schemas/DoctorListing'
+    Fee:
+      type: object
+      additionalProperties: false
+      required:
+      - minorUnits
+      - currency
+      properties:
+        minorUnits:
+          type: integer
+          minimum: 0
+        currency:
+          const: INR
+          type: string
+    Hours:
+      type: object
+      additionalProperties: false
+      required:
+      - timezone
+      - openNow
+      - summary
+      properties:
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 160
+        openNow:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+        summary:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 1000
+          - type: 'null'
+    Review:
+      type: object
+      additionalProperties: false
+      required:
+      - rating
+      - authorDisplayName
+      - authorUrl
+      - authorPhotoUrl
+      - text
+      - publishedAt
+      properties:
+        rating:
+          type: number
+          minimum: 0
+          maximum: 5
+        authorDisplayName:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        authorUrl:
+          anyOf:
+          - type: string
+            format: uri
+          - type: 'null'
+        authorPhotoUrl:
+          anyOf:
+          - type: string
+            format: uri
+          - type: 'null'
+        text:
+          anyOf:
+          - type: string
+            maxLength: 5000
+          - type: 'null'
+        publishedAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+    Rating:
+      type: object
+      additionalProperties: false
+      required:
+      - score
+      - reviewCount
+      - source
+      properties:
+        score:
+          type: number
+          minimum: 0
+          maximum: 5
+        reviewCount:
+          type: integer
+          minimum: 0
+        source:
+          type: string
+          enum:
+          - google_places
+          - clinic_partner
+    Credential:
+      type: object
+      additionalProperties: false
+      required:
+      - council
+      - registrationNumber
+      - qualifications
+      - status
+      - verifiedAt
+      - sourceUrl
+      properties:
+        council:
+          type: string
+          minLength: 1
+          maxLength: 160
+        registrationNumber:
+          type: string
+          minLength: 1
+          maxLength: 160
+        qualifications:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 160
+          maxItems: 20
+          uniqueItems: true
+        status:
+          type: string
+          enum:
+          - verified
+          - pending
+          - inconclusive
+          - rejected
+        verifiedAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        sourceUrl:
+          anyOf:
+          - type: string
+            format: uri
+          - type: 'null'
+    TrendSeries:
+      type: object
+      additionalProperties: false
+      required:
+      - testCode
+      - specimenCode
+      - unit
+      - points
+      properties:
+        testCode:
+          type: string
+          minLength: 1
+          maxLength: 160
+        specimenCode:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        unit:
+          type: string
+          minLength: 1
+          maxLength: 160
+        points:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - date
+            - value
+            - reportId
+            - observationId
+            properties:
+              date:
+                type: string
+                format: date
+              value:
+                type: string
+                pattern: ^-?[0-9]+(?:\.[0-9]+)?$
+                description: Base-10 decimal encoded as a string to preserve precision.
+              reportId:
+                type: string
+                format: uuid
+              observationId:
+                type: string
+                format: uuid
+    TrendResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - series
+      properties:
+        series:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrendSeries'
+    AssessmentHistory:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - nextCursor
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssessmentResult'
+        nextCursor:
+          anyOf:
+          - $ref: '#/components/schemas/Cursor'
+          - type: 'null'
+    ReportHistory:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - nextCursor
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Report'
+        nextCursor:
+          anyOf:
+          - $ref: '#/components/schemas/Cursor'
+          - type: 'null'
+    FeedbackInput:
+      type: object
+      additionalProperties: false
+      required:
+      - category
+      properties:
+        category:
+          type: string
+          enum:
+          - helpful
+          - incorrect_extraction
+          - safety
+          - directory
+          - other
+        assessmentId:
+          type: string
+          format: uuid
+        comment:
+          type: string
+          minLength: 1
+          maxLength: 1000
+    Receipt:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      properties:
+        id:
+          type: string
+          format: uuid
+    Deletion:
+      type: object
+      additionalProperties: false
+      required:
+      - status
+      - requestedAt
+      properties:
+        status:
+          const: accepted
+          type: string
+        requestedAt:
+          type: string
+          format: date-time
+    ClinicPracticeInput:
+      type: object
+      additionalProperties: false
+      required:
+      - facilityId
+      - consultationFee
+      - phone
+      - sourceUrl
+      properties:
+        facilityId:
+          type: string
+          format: uuid
+        consultationFee:
+          anyOf:
+          - $ref: '#/components/schemas/Fee'
+          - type: 'null'
+        phone:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        sourceUrl:
+          type: string
+          format: uri
+    DoctorWrite:
+      type: object
+      additionalProperties: false
+      required:
+      - name
+      - specialtyCodes
+      - yearsExperience
+      - experienceAsOf
+      - gender
+      - languages
+      - profileSourceUrl
+      - published
+      - practices
+      - credentials
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        specialtyCodes:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 160
+          maxItems: 20
+          uniqueItems: true
+        yearsExperience:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+        experienceAsOf:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+        gender:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        languages:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 160
+          maxItems: 20
+          uniqueItems: true
+        profileSourceUrl:
+          type: string
+          format: uri
+        published:
+          type: boolean
+        practices:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClinicPracticeInput'
+          maxItems: 50
+        credentials:
+          type: array
+          items:
+            $ref: '#/components/schemas/DoctorCredentialInput'
+          maxItems: 10
+    AdminDoctor:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - profile
+      properties:
+        id:
+          type: string
+          format: uuid
+        profile:
+          $ref: '#/components/schemas/DoctorProfile'
+    AdminDoctorPage:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - nextCursor
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminDoctor'
+        nextCursor:
+          anyOf:
+          - $ref: '#/components/schemas/Cursor'
+          - type: 'null'
+    DirectoryAnalytics:
+      type: object
+      additionalProperties: false
+      required:
+      - from
+      - to
+      - counts
+      - catalogQuality
+      properties:
+        catalogQuality:
+          type: object
+          additionalProperties: false
+          required: [totalCenters, statesCovered, staleCenters, possibleDuplicates, missingFields]
+          properties:
+            totalCenters: {type: integer}
+            statesCovered: {type: integer}
+            staleCenters:
+              type: array
+              items: {type: string}
+            possibleDuplicates:
+              type: array
+              items:
+                type: array
+                items: {type: string}
+            missingFields:
+              type: object
+              additionalProperties: {type: integer}
+        directoryQuality:
+          type: object
+          additionalProperties: false
+          required: [publishedFacilities, missingPhone, missingAddress, staleOver30Days, missingSpecialty, communityOnlySpecialty, possibleDuplicates]
+          properties:
+            publishedFacilities: {type: integer}
+            missingPhone: {type: integer}
+            missingAddress: {type: integer}
+            staleOver30Days: {type: integer}
+            missingSpecialty: {type: integer}
+            communityOnlySpecialty: {type: integer}
+            possibleDuplicates: {type: integer}
+        from:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+        counts:
+          type: object
+          additionalProperties: false
+          required:
+          - directorySearches
+          - directorySearchesWithMatches
+          - reportJobsCompleted
+          - reportJobsFailed
+          properties:
+            directorySearches:
+              type: integer
+              minimum: 0
+            directorySearchesWithMatches:
+              type: integer
+              minimum: 0
+            reportJobsCompleted:
+              type: integer
+              minimum: 0
+            reportJobsFailed:
+              type: integer
+              minimum: 0
+    FacilityListing:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - name
+      - address
+      - coordinates
+      - distanceKm
+      - phone
+      - hours
+      - rating
+      - googleMapsUrl
+      - attribution
+      - kind
+      - source
+      - specialties
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 160
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        address:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 1000
+          - type: 'null'
+        coordinates:
+          anyOf:
+          - $ref: '#/components/schemas/Coordinate'
+          - type: 'null'
+        locationPrecision:
+          type: string
+          enum: [area]
+          description: The facility address is sourced, but only its surrounding area is mapped.
+        distanceKm:
+          anyOf:
+          - type: number
+            minimum: 0
+            maximum: 50
+          - type: 'null'
+        phone:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        website:
+          anyOf:
+          - type: string
+            format: uri
+          - type: 'null'
+        hours:
+          anyOf:
+          - $ref: '#/components/schemas/Hours'
+          - type: 'null'
+        rating:
+          anyOf:
+          - $ref: '#/components/schemas/Rating'
+          - type: 'null'
+        googleMapsUrl:
+          anyOf:
+          - type: string
+            format: uri
+          - type: 'null'
+        attribution:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        verifiedOn:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+        sourceUrl:
+          anyOf:
+          - type: string
+            format: uri
+          - type: 'null'
+        whyShown:
+          type: array
+          items:
+            type: string
+          maxItems: 8
+        fieldSources:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/FieldSource'
+        careTeam:
+          type: array
+          description: Public staff references from the facility. Confirm availability with the facility.
+          items:
+            $ref: '#/components/schemas/CareTeamMember'
+        kind:
+          type: string
+          enum:
+          - hospital
+          - clinic
+        source:
+          type: string
+          enum:
+          - google_places
+          - osm
+          - clinic_partner
+          - official
+        specialties:
+          type: array
+          items:
+            $ref: '#/components/schemas/Specialty'
+    DoctorListing:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - name
+      - address
+      - coordinates
+      - distanceKm
+      - phone
+      - hours
+      - rating
+      - googleMapsUrl
+      - attribution
+      - kind
+      - source
+      - practiceId
+      - facilityName
+      - specialties
+      - credentials
+      - yearsExperience
+      - consultationFee
+      - gender
+      - languages
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 160
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        address:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 1000
+          - type: 'null'
+        coordinates:
+          $ref: '#/components/schemas/Coordinate'
+        distanceKm:
+          anyOf:
+          - type: number
+            minimum: 0
+            maximum: 50
+          - type: 'null'
+        phone:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        website:
+          anyOf:
+          - type: string
+            format: uri
+          - type: 'null'
+        hours:
+          anyOf:
+          - $ref: '#/components/schemas/Hours'
+          - type: 'null'
+        rating:
+          anyOf:
+          - $ref: '#/components/schemas/Rating'
+          - type: 'null'
+        googleMapsUrl:
+          anyOf:
+          - type: string
+            format: uri
+          - type: 'null'
+        attribution:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        verifiedOn:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+        sourceUrl:
+          anyOf:
+          - type: string
+            format: uri
+          - type: 'null'
+        whyShown:
+          type: array
+          items:
+            type: string
+          maxItems: 8
+        fieldSources:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/FieldSource'
+        kind:
+          const: doctor
+          type: string
+        source:
+          const: clinic_partner
+          type: string
+        practiceId:
+          type: string
+          minLength: 1
+          maxLength: 160
+        facilityName:
+          type: string
+          minLength: 1
+          maxLength: 160
+        specialties:
+          type: array
+          items:
+            $ref: '#/components/schemas/Specialty'
+        credentials:
+          type: array
+          items:
+            $ref: '#/components/schemas/Credential'
+        yearsExperience:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+        consultationFee:
+          anyOf:
+          - $ref: '#/components/schemas/Fee'
+          - type: 'null'
+        gender:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        languages:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 160
+          maxItems: 20
+          uniqueItems: true
+    ListingDetails:
+      type: object
+      additionalProperties: false
+      required:
+      - listing
+      - reviews
+      - source
+      properties:
+        listing:
+          $ref: '#/components/schemas/Listing'
+        reviews:
+          type: array
+          items:
+            $ref: '#/components/schemas/Review'
+          maxItems: 20
+        source:
+          $ref: '#/components/schemas/SourceStatus'
+    CompletedAssessment:
+      oneOf:
+      - $ref: '#/components/schemas/EmergencyAssessment'
+      - $ref: '#/components/schemas/UnavailableAssessment'
+      - $ref: '#/components/schemas/InsufficientAssessment'
+      - $ref: '#/components/schemas/SuggestionsAssessment'
+    DoctorCredentialInput:
+      type: object
+      additionalProperties: false
+      required:
+      - council
+      - registrationNumber
+      - qualifications
+      - sourceUrl
+      properties:
+        council:
+          type: string
+          minLength: 1
+          maxLength: 160
+        registrationNumber:
+          type: string
+          minLength: 1
+          maxLength: 160
+        qualifications:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 160
+          maxItems: 20
+          uniqueItems: true
+        sourceUrl:
+          anyOf:
+          - type: string
+            format: uri
+          - type: 'null'
+    DoctorProfile:
+      type: object
+      additionalProperties: false
+      required:
+      - name
+      - specialtyCodes
+      - yearsExperience
+      - experienceAsOf
+      - gender
+      - languages
+      - profileSourceUrl
+      - published
+      - practices
+      - credentials
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        specialtyCodes:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 160
+          maxItems: 20
+          uniqueItems: true
+        yearsExperience:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+        experienceAsOf:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+        gender:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 160
+          - type: 'null'
+        languages:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 160
+          maxItems: 20
+          uniqueItems: true
+        profileSourceUrl:
+          type: string
+          format: uri
+        published:
+          type: boolean
+        practices:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClinicPracticeInput'
+          maxItems: 50
+        credentials:
+          type: array
+          items:
+            $ref: '#/components/schemas/Credential'
+          maxItems: 10
+    ConfirmCredential:
+      type: object
+      additionalProperties: false
+      required:
+      - council
+      - registrationNumber
+      - decision
+      - evidenceUrl
+      properties:
+        council:
+          type: string
+        registrationNumber:
+          type: string
+        decision:
+          enum:
+          - verified
+          - inconclusive
+          - rejected
+        evidenceUrl:
+          type: string
+          format: uri
+    VerifyMfa:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      properties:
+        code:
+          type: string
+          pattern: ^[0-9]{6}$
+    FacilityOption:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - name
+      - kind
+      - address
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        kind:
+          enum:
+          - hospital
+          - clinic
+        address:
+          anyOf:
+          - type: string
+          - type: 'null'
+    FacilityOptions:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - nextCursor
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityOption'
+        nextCursor:
+          anyOf:
+          - $ref: '#/components/schemas/Cursor'
+          - type: 'null'
+    CareNeed:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - name
+      - specialtyCodes
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        specialtyCodes:
+          type: array
+          items:
+            type: string
+    CareNeeds:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CareNeed'
+    CareEvidence:
+      type: object
+      additionalProperties: false
+      required:
+      - type
+      - label
+      - url
+      - checkedOn
+      properties:
+        type:
+          type: string
+          enum:
+          - official_service
+          - official_details
+          - accreditation
+          - specialty_network
+          - practice_affiliation
+          - community_mapping
+        label:
+          type: string
+        url: &id001
+          type: string
+          format: uri
+        checkedOn:
+          type: string
+          format: date
+    NationalHospital:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - kind
+      - name
+      - city
+      - state
+      - address
+      - needCodes
+      - specialtyCodes
+      - googleMapsUrl
+      - evidence
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+          const: hospital
+        dataSource:
+          type: string
+          enum: [official, openstreetmap]
+        name:
+          type: string
+        city:
+          type: [string, 'null']
+        state:
+          type: [string, 'null']
+        pinCode:
+          type: [string, 'null']
+        coordinates:
+          anyOf:
+          - $ref: '#/components/schemas/Coordinate'
+          - type: 'null'
+        ownership:
+          type: [string, 'null']
+          enum: [government, private, null]
+        phone:
+          type: [string, 'null']
+        website:
+          type: [string, 'null']
+          format: uri
+        emergency24x7:
+          type: [boolean, 'null']
+        ambulance:
+          type: [boolean, 'null']
+        pmjay:
+          type: [boolean, 'null']
+        nabl:
+          type: [boolean, 'null']
+        beds:
+          type: [integer, 'null']
+        nabhValidThrough:
+          type: [string, 'null']
+          format: date
+        address:
+          anyOf:
+          - type: string
+          - type: 'null'
+        needCodes:
+          type: array
+          items:
+            type: string
+        specialtyCodes:
+          type: array
+          items:
+            type: string
+        specialtyMatchConfidence:
+          type: number
+          minimum: 0
+          maximum: 1
+        careTeam:
+          type: array
+          items:
+            $ref: '#/components/schemas/CareTeamMember'
+        googleMapsUrl: *id001
+        evidence: &id002
+          type: array
+          items:
+            $ref: '#/components/schemas/CareEvidence'
+    NationalDoctor:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - kind
+      - name
+      - facilityName
+      - address
+      - specialties
+      - credentials
+      - googleMapsUrl
+      - evidence
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+          const: doctor
+        name:
+          type: string
+        facilityName:
+          type: string
+        address:
+          anyOf:
+          - type: string
+          - type: 'null'
+        specialties:
+          type: array
+          items:
+            $ref: '#/components/schemas/Specialty'
+        credentials:
+          type: array
+          items:
+            $ref: '#/components/schemas/Credential'
+        googleMapsUrl: *id001
+        evidence: *id002
+    NationalDirectory:
+      type: object
+      additionalProperties: false
+      required:
+      - scope
+      - coverage
+      - ordering
+      - items
+      properties:
+        scope:
+          type: string
+          const: IN
+        coverage:
+          type: string
+          const: partial
+        ordering:
+          type: string
+          const: specialty_focus_then_source
+        items:
+          type: array
+          items:
+            oneOf:
+            - $ref: '#/components/schemas/NationalHospital'
+            - $ref: '#/components/schemas/NationalDoctor'

@@ -1,0 +1,12 @@
+services:
+  api:
+    environment:
+      MM_SMTP_HOST: "${MM_SMTP_HOST:?Set the hostname of your email provider}"
+      MM_SMTP_PORT: "${MM_SMTP_PORT:-587}"
+      MM_SMTP_STARTTLS: "true"
+      MM_SMTP_SENDER: "${MM_SMTP_SENDER:?Set the email provider's verified sender}"
+      MM_SMTP_USERNAME: "${MM_SMTP_USERNAME:?Set the email provider's SMTP username}"
+      MM_SMTP_PASSWORD: "${MM_SMTP_PASSWORD:?Set the email provider's SMTP password}"
+  web:
+    environment:
+      MEDIMATCH_LOCAL_MAIL_PORT: ""

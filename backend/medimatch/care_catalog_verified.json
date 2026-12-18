@@ -1,0 +1,629 @@
+{
+  "needs": [
+    {
+      "code": "kidney-transplant",
+      "name": "Kidney transplant",
+      "aliases": [
+        "renal transplant",
+        "kidney transplantation",
+        "kidney transplant surgery"
+      ],
+      "specialtyCodes": [
+        "urology",
+        "nephrology"
+      ]
+    }
+  ],
+  "centers": [
+    {
+      "id": "aiims-jodhpur",
+      "name": "AIIMS Jodhpur",
+      "city": "Jodhpur",
+      "state": "Rajasthan",
+      "address": "Basni Industrial Area Phase II, Jodhpur 342005",
+      "ownership": "government",
+      "needCodes": [
+        "heart-surgery",
+        "cancer-care"
+      ],
+      "specialtyCodes": [
+        "cardiology",
+        "cardiothoracic-surgery",
+        "dermatology",
+        "dentistry",
+        "endocrinology",
+        "ent",
+        "gastroenterology",
+        "general-surgery",
+        "medical-oncology",
+        "nephrology",
+        "neurology",
+        "neurosurgery",
+        "obstetrics-gynaecology",
+        "ophthalmology",
+        "orthopaedics",
+        "paediatrics",
+        "psychiatry",
+        "pulmonology",
+        "radiation-oncology",
+        "rehabilitation",
+        "surgical-oncology",
+        "urology"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "Hospital OPD specialty list",
+          "url": "https://www.aiimsjodhpur.edu.in/opdservices/OPD.pdf",
+          "checkedOn": "2026-11-22"
+        }
+      ],
+      "website": "https://www.aiimsjodhpur.edu.in/",
+      "osmId": "way/1211744310"
+    },
+    {
+      "id": "aiims-bhubaneswar",
+      "name": "AIIMS Bhubaneswar",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "address": "Sijua, Patrapada, Bhubaneswar 751019",
+      "ownership": "government",
+      "needCodes": [
+        "heart-surgery",
+        "cancer-care"
+      ],
+      "specialtyCodes": [
+        "primary-care",
+        "cardiology",
+        "cardiothoracic-surgery",
+        "dermatology",
+        "dentistry",
+        "endocrinology",
+        "ent",
+        "gastroenterology",
+        "general-surgery",
+        "haematology",
+        "medical-oncology",
+        "nephrology",
+        "neurology",
+        "neurosurgery",
+        "obstetrics-gynaecology",
+        "ophthalmology",
+        "orthopaedics",
+        "paediatrics",
+        "psychiatry",
+        "pulmonology",
+        "radiation-oncology",
+        "rehabilitation",
+        "rheumatology",
+        "surgical-oncology",
+        "urology"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "AIIMS Bhubaneswar department list",
+          "url": "https://aiimsbhubaneswar.nic.in/all-departments/",
+          "checkedOn": "2026-11-22"
+        },
+        {
+          "type": "official_details",
+          "label": "Campus address and OPD help desk",
+          "url": "https://aiimsbhubaneswar.nic.in/contact-us/",
+          "checkedOn": "2026-11-22"
+        },
+        {
+          "type": "official_details",
+          "label": "Hospital PM-JAY assistance and packages",
+          "url": "https://aiimsbhubaneswar.nic.in/schemes/ayushman-bharat-pm-jay/",
+          "checkedOn": "2026-11-22"
+        }
+      ],
+      "website": "https://aiimsbhubaneswar.nic.in/",
+      "phone": "0674 2476789",
+      "pmjay": true,
+      "osmId": "way/490265841"
+    },
+    {
+      "id": "aiims-guwahati",
+      "name": "AIIMS Guwahati",
+      "city": "Guwahati",
+      "state": "Assam",
+      "address": "Silbharal, Changsari, Guwahati 781101",
+      "ownership": "government",
+      "needCodes": [
+        "heart-surgery",
+        "cancer-care"
+      ],
+      "specialtyCodes": [
+        "cardiology",
+        "cardiothoracic-surgery",
+        "dermatology",
+        "dentistry",
+        "ent",
+        "general-surgery",
+        "haematology",
+        "neurology",
+        "neurosurgery",
+        "obstetrics-gynaecology",
+        "ophthalmology",
+        "orthopaedics",
+        "paediatrics",
+        "psychiatry",
+        "pulmonology",
+        "radiation-oncology",
+        "rehabilitation",
+        "surgical-oncology",
+        "urology"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "Operational outpatient and inpatient departments",
+          "url": "https://aiimsguwahati.ac.in/page/opd_services",
+          "checkedOn": "2026-11-22"
+        },
+        {
+          "type": "official_details",
+          "label": "Campus and hospital appointments desk",
+          "url": "https://www.aiimsguwahati.ac.in/page/contact",
+          "checkedOn": "2026-11-22"
+        }
+      ],
+      "website": "https://aiimsguwahati.ac.in/",
+      "phone": "0361 2912011"
+    },
+    {
+      "id": "jipmer-puducherry",
+      "name": "JIPMER, Puducherry campus",
+      "city": "Puducherry",
+      "state": "Puducherry",
+      "address": "Gorimedu, Dhanvantari Nagar, Puducherry 605006",
+      "ownership": "government",
+      "needCodes": [
+        "heart-surgery",
+        "cancer-care",
+        "kidney-transplant"
+      ],
+      "specialtyCodes": [
+        "cardiology",
+        "cardiothoracic-surgery",
+        "dermatology",
+        "dentistry",
+        "endocrinology",
+        "ent",
+        "gastroenterology",
+        "general-surgery",
+        "medical-oncology",
+        "nephrology",
+        "neurology",
+        "neurosurgery",
+        "obstetrics-gynaecology",
+        "ophthalmology",
+        "orthopaedics",
+        "paediatrics",
+        "psychiatry",
+        "pulmonology",
+        "radiation-oncology",
+        "rehabilitation",
+        "surgical-oncology",
+        "urology"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "Hospital patient services",
+          "url": "https://jipmer.edu.in/Patient%20Services/services-available",
+          "checkedOn": "2026-11-22"
+        },
+        {
+          "type": "official_service",
+          "label": "Urology services and renal transplant surgery",
+          "url": "https://jipmer.edu.in/department/urology/services",
+          "checkedOn": "2026-11-22"
+        },
+        {
+          "type": "official_service",
+          "label": "Regional Cancer Centre",
+          "url": "https://jipmer.edu.in/department/regional-cancer-center/general-info",
+          "checkedOn": "2026-11-22"
+        },
+        {
+          "type": "official_details",
+          "label": "Hospital contact, emergency department and ambulance",
+          "url": "https://jipmer.edu.in/contact-us",
+          "checkedOn": "2026-11-22"
+        }
+      ],
+      "website": "https://jipmer.edu.in/",
+      "phone": "0413 2296000",
+      "emergency24x7": true,
+      "ambulance": true,
+      "osmId": "node/6908065227",
+      "focusCodes": [
+        "urology",
+        "medical-oncology",
+        "radiation-oncology"
+      ]
+    },
+    {
+      "id": "rml-new-delhi",
+      "name": "Dr. Ram Manohar Lohia Hospital",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "address": "Baba Kharak Singh Marg, New Delhi 110001",
+      "ownership": "government",
+      "needCodes": [
+        "heart-surgery",
+        "kidney-transplant"
+      ],
+      "specialtyCodes": [
+        "cardiology",
+        "cardiothoracic-surgery",
+        "dermatology",
+        "dentistry",
+        "endocrinology",
+        "ent",
+        "gastroenterology",
+        "general-surgery",
+        "nephrology",
+        "neurology",
+        "neurosurgery",
+        "obstetrics-gynaecology",
+        "ophthalmology",
+        "orthopaedics",
+        "paediatrics",
+        "psychiatry",
+        "pulmonology",
+        "rehabilitation",
+        "urology"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "Hospital OPD department list",
+          "url": "https://www.rmlh.nic.in/rmlh_new/WriteReadData/LINKS/OPD%201461aad0ee-cf47-4d47-930b-cb2b716dc2c7.pdf",
+          "checkedOn": "2026-11-22"
+        },
+        {
+          "type": "accreditation",
+          "label": "NABH certificate H-2025-1626 and accredited services",
+          "url": "https://portal.nabh.co/Documents/AccreditedList/Hospitals/H-2025-1626_5th%20Edition_Scope%20Correction.pdf",
+          "checkedOn": "2026-11-22"
+        }
+      ],
+      "website": "https://www.rmlh.nic.in/",
+      "ambulance": true,
+      "beds": 1532,
+      "nabh": {
+        "number": "H-2025-1626",
+        "validFrom": "2025-07-31",
+        "validThrough": "2029-07-30",
+        "specialtyCodes": [
+          "cardiology",
+          "cardiothoracic-surgery",
+          "dermatology",
+          "dentistry",
+          "endocrinology",
+          "ent",
+          "gastroenterology",
+          "general-surgery",
+          "nephrology",
+          "neurology",
+          "neurosurgery",
+          "obstetrics-gynaecology",
+          "ophthalmology",
+          "orthopaedics",
+          "paediatrics",
+          "psychiatry",
+          "pulmonology",
+          "rehabilitation",
+          "urology"
+        ]
+      },
+      "osmId": "way/34404757"
+    },
+    {
+      "id": "sahrudaya-alappuzha",
+      "name": "Sahrudaya Hospital",
+      "city": "Alappuzha",
+      "state": "Kerala",
+      "address": "Thathampally, Alappuzha 688013",
+      "ownership": "private",
+      "needCodes": [],
+      "specialtyCodes": [
+        "cardiology",
+        "dermatology",
+        "ent",
+        "gastroenterology",
+        "general-surgery",
+        "nephrology",
+        "neurology",
+        "obstetrics-gynaecology",
+        "ophthalmology",
+        "orthopaedics",
+        "paediatrics",
+        "psychiatry",
+        "pulmonology",
+        "urology"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "Sahrudaya clinical services and emergency department",
+          "url": "https://sahrudayahospital.com/",
+          "checkedOn": "2026-11-22"
+        },
+        {
+          "type": "official_details",
+          "label": "Hospital contact details",
+          "url": "https://sahrudayahospital.com/contact-us/",
+          "checkedOn": "2026-11-22"
+        },
+        {
+          "type": "official_details",
+          "label": "Hospital facilities and ambulance service",
+          "url": "https://sahrudayahospital.com/about-us/",
+          "checkedOn": "2026-11-22"
+        },
+        {
+          "type": "accreditation",
+          "label": "NABH certificate H-2026-1919 and accredited services",
+          "url": "https://portal.nabh.co/Documents/AccreditedList/Hospitals/H-2026-1919_6th_Edition_Scope_Correction.pdf",
+          "checkedOn": "2026-11-22"
+        }
+      ],
+      "website": "https://sahrudayahospital.com/",
+      "phone": "0477 2247000",
+      "emergency24x7": true,
+      "ambulance": true,
+      "beds": 90,
+      "nabh": {
+        "number": "H-2026-1919",
+        "validFrom": "2026-08-20",
+        "validThrough": "2030-08-19",
+        "specialtyCodes": [
+          "cardiology",
+          "dermatology",
+          "ent",
+          "gastroenterology",
+          "general-surgery",
+          "nephrology",
+          "neurology",
+          "obstetrics-gynaecology",
+          "ophthalmology",
+          "orthopaedics",
+          "paediatrics",
+          "psychiatry",
+          "pulmonology",
+          "urology"
+        ]
+      }
+    },
+    {
+      "id": "aravind-madurai",
+      "name": "Aravind Eye Hospital, Madurai",
+      "city": "Madurai",
+      "state": "Tamil Nadu",
+      "address": "1 Anna Nagar, Madurai 625020",
+      "ownership": "private",
+      "needCodes": [],
+      "specialtyCodes": [
+        "ophthalmology"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "Madurai campus and eye services",
+          "url": "https://aravind.org/hospitals/madurai/",
+          "checkedOn": "2026-11-22"
+        }
+      ],
+      "website": "https://aravind.org/hospitals/madurai/",
+      "phone": "0452 4356100",
+      "osmId": "node/518991792"
+    },
+    {
+      "id": "aravind-chennai",
+      "name": "Aravind Eye Hospital, Chennai (Noombal)",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "address": "10 Poonamallee High Road, Noombal, Chennai 600077",
+      "ownership": "private",
+      "needCodes": [],
+      "specialtyCodes": [
+        "ophthalmology"
+      ],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "Noombal base hospital and eye services",
+          "url": "https://aravind.org/hospitals/chennai/",
+          "checkedOn": "2026-11-22"
+        },
+        {
+          "type": "accreditation",
+          "label": "NABH certificate ECO-2021-0165 and ophthalmology scope",
+          "url": "https://portal.nabh.co/Documents/AccreditedList/Eye%20Care%20Organisation/ECO-2021-0165.pdf",
+          "checkedOn": "2026-11-22"
+        }
+      ],
+      "website": "https://aravind.org/hospitals/chennai/",
+      "phone": "044 40956100",
+      "nabh": {
+        "number": "ECO-2021-0165",
+        "validFrom": "2024-03-11",
+        "validThrough": "2027-03-10",
+        "specialtyCodes": [
+          "ophthalmology"
+        ]
+      }
+    },
+    {
+      "id": "kem-mumbai-dermatology",
+      "name": "KEM Hospital, Dermatology",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "address": "Parel, Mumbai 400012",
+      "needCodes": [],
+      "specialtyCodes": [
+        "dermatology"
+      ],
+      "website": "https://www.kem.edu/dermatology",
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "KEM dermatology department and outpatient service",
+          "url": "https://www.kem.edu/gsmckemh/department-of-skin-std-leprosy/",
+          "checkedOn": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "id": "panipat-kidney-hospital",
+      "name": "The Kidney Hospital",
+      "city": "Panipat",
+      "state": "Haryana",
+      "address": "Plot No. 14P & 15, Sector 18, HUDA, Panipat 132103",
+      "ownership": "private",
+      "needCodes": [],
+      "specialtyCodes": ["urology", "nephrology"],
+      "focusCodes": ["urology"],
+      "evidence": [
+        {
+          "type": "official_service",
+          "label": "NABH accredited urology and nephrology service scope",
+          "url": "https://portal.nabh.co/Documents/AccreditedList/Hospitals/H-2025-1491_5th%20Edition_Scope%20Correction.pdf",
+          "checkedOn": "2026-11-23"
+        },
+        {
+          "type": "accreditation",
+          "label": "NABH certificate H-2025-1491, valid through 8 January 2029",
+          "url": "https://portal.nabh.co/Documents/AccreditedList/Hospitals/H-2025-1491_5th%20Edition_Scope%20Correction.pdf",
+          "checkedOn": "2026-11-23"
+        }
+      ],
+      "nabh": {
+        "number": "H-2025-1491",
+        "validFrom": "2025-01-09",
+        "validThrough": "2029-01-08",
+        "specialtyCodes": ["urology", "nephrology"]
+      },
+      "beds": 100,
+      "areaLocation": {
+        "latitude": 29.437146,
+        "longitude": 76.9759344,
+        "sourceUrl": "https://www.openstreetmap.org/way/869745681"
+      }
+    },
+    {
+      "id": "panipat-dr-prem-hospital",
+      "name": "Dr Prem Hospital",
+      "city": "Panipat",
+      "state": "Haryana",
+      "address": "Bishan Sarop Colony, Opposite Bus Stand, Panipat 132103",
+      "ownership": "private",
+      "needCodes": [],
+      "specialtyCodes": ["urology", "nephrology"],
+      "focusCodes": ["urology"],
+      "evidence": [{
+        "type": "official_service",
+        "label": "Hospital urology and renal centre department page",
+        "url": "https://drpremhospital.com/urology-department/",
+        "checkedOn": "2026-11-23"
+      }],
+      "website": "https://drpremhospital.com/urology-department/",
+      "phone": "+91 82953 00191",
+      "careTeam": [{
+        "name": "Dr Anurag Mishra",
+        "specialtyCode": "urology",
+        "sourceUrl": "https://drpremhospital.com/urology-department/",
+        "checkedOn": "2026-11-23"
+      }],
+      "osmId": "node/7007232842"
+    },
+    {
+      "id": "panipat-pahuja-hospital",
+      "name": "Pahuja Hospital",
+      "city": "Panipat",
+      "state": "Haryana",
+      "address": "18 Nehru Nagar, Behind Skylark, Panipat 132103",
+      "ownership": "private",
+      "needCodes": [],
+      "specialtyCodes": ["urology"],
+      "focusCodes": ["urology"],
+      "phone": "+91 94166 52639",
+      "evidence": [{
+        "type": "official_service",
+        "label": "Hospital urology department page",
+        "url": "https://pahujahospital.com/product/urology/urology",
+        "checkedOn": "2026-11-23"
+      }, {
+        "type": "official_details",
+        "label": "Hospital address and general contact number",
+        "url": "https://pahujahospital.com/contactus",
+        "checkedOn": "2026-11-27"
+      }],
+      "website": "https://pahujahospital.com/",
+      "osmId": "node/7007226199"
+    },
+    {
+      "id": "panipat-park-hospital",
+      "name": "Park Hospital, Panipat",
+      "city": "Panipat",
+      "state": "Haryana",
+      "address": "NH-1, G.T. Road, Sewah, Panipat 132103",
+      "ownership": "private",
+      "needCodes": [],
+      "specialtyCodes": ["urology", "nephrology"],
+      "focusCodes": ["urology"],
+      "phone": "+91 74282 75533",
+      "emergency24x7": true,
+      "evidence": [{
+        "type": "official_service",
+        "label": "Hospital renal sciences and kidney transplant department page",
+        "url": "https://www.parkhospital.in/index.php/panipat/park-hospital-panipat/speciality/renal-sciences-and-kidney-transplant",
+        "checkedOn": "2026-11-23"
+      }, {
+        "type": "official_details",
+        "label": "Park Hospital Panipat address, general helpline and emergency service",
+        "url": "https://www.parkhospital.in/contact",
+        "checkedOn": "2026-11-27"
+      }],
+      "website": "https://www.parkhospital.in/index.php/panipat/park-hospital-panipat/speciality/renal-sciences-and-kidney-transplant",
+      "careTeam": [{
+        "name": "Dr Sachin Abrol",
+        "specialtyCode": "urology",
+        "sourceUrl": "https://www.parkhospital.in/index.php/panipat/park-hospital-panipat/speciality/renal-sciences-and-kidney-transplant",
+        "checkedOn": "2026-11-23"
+      }],
+      "osmId": "node/8044527481"
+    },
+    {
+      "id": "panipat-rp-stone-clinic",
+      "name": "R P Stone Clinic",
+      "city": "Panipat",
+      "state": "Haryana",
+      "address": "SCF 30 and 31, HUDA Sector 11, Panipat 132103",
+      "ownership": "private",
+      "needCodes": [],
+      "specialtyCodes": ["urology"],
+      "focusCodes": ["urology"],
+      "evidence": [{
+        "type": "official_service",
+        "label": "Clinic kidney stone and urology services",
+        "url": "https://www.rpstoneclinic.com/",
+        "checkedOn": "2026-11-23"
+      }],
+      "website": "https://www.rpstoneclinic.com/",
+      "phone": "+91 97291 81174",
+      "careTeam": [{
+        "name": "Dr Pawan Kumar Gupta",
+        "specialtyCode": "urology",
+        "sourceUrl": "https://www.rpstoneclinic.com/dr-pawan-kumar-gupta/",
+        "checkedOn": "2026-11-23"
+      }],
+      "osmId": "node/6993921970"
+    }
+  ]
+}
