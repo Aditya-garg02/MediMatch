@@ -1,0 +1,18 @@
+MediMatch public portfolio deployment | 2026-12-18
+URL: https://medimatch-india-demo.onrender.com
+GitHub: https://github.com/Aditya-garg02/MediMatch
+Render service plan: free (Singapore)
+Application commit: fde5c23b8d07993152800449059cb94604226e04
+Render deployment: live
+
+Local regression checks: 157 backend tests passed; frontend TypeScript check passed.
+Render Blueprint: validated against the provider's public JSON Schema.
+
+Live command: python deploy/check_public_demo.py https://medimatch-india-demo.onrender.com
+132103: 9 location matches
+201014: 2 location matches
+Yamunanagar: 3 location matches
+Panipat urology: 5 sourced listings
+report: synthetic assessment, endocrinology
+symptoms: synthetic assessment, primary-care
+Public demo verified: web, directory, examples, and disabled private-data workflows.

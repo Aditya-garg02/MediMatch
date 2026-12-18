@@ -4,7 +4,7 @@
 
 The checked-in [Render Blueprint](../render.yaml) deploys a single free web service in Singapore. It builds [a public-demo container](../deploy/public-demo.Dockerfile) with Next.js, FastAPI and a local PostGIS instance that is initialized during the image build using the licensed [public-data manifest](../data/public-directory.json). This avoids a free managed database that expires after 30 days. A cold start uses the immutable seed, including nationwide locality and specialty coverage, with no dependency on the developer's laptop. Personal reports, email OTP, account operations and arbitrary symptom submissions are disabled in this deployment. Users can run the fixed fictional assessment examples and search public healthcare listings.
 
-Free hosting can sleep after inactivity, share monthly usage limits, and restart without notice. Check the host dashboard and use `python deploy/check_public_demo.py https://YOUR-SERVICE.onrender.com` to validate the public site. A verified mailing provider, durable data storage, and independently reviewed clinical and privacy safeguards are needed for a real patient-facing release. [Render free service limits](https://render.com/docs/free)
+Free hosting can sleep after inactivity, share monthly usage limits, and restart without notice. Open the [public MediMatch app](https://medimatch-india-demo.onrender.com) and use `python deploy/check_public_demo.py https://medimatch-india-demo.onrender.com` to validate the public site. A verified mailing provider, durable data storage, and independently reviewed clinical and privacy safeguards are needed for a real patient-facing release. [Render free service limits](https://render.com/docs/free)
 
 ## Run the portfolio demo locally
 

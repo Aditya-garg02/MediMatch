@@ -2,9 +2,13 @@
 
 **Understand medical information and find the right care across India.** MediMatch is a full-stack medical decision-support and care-navigation portfolio project. It combines structured report extraction, symptom guidance and a source-linked national healthcare directory.
 
+**[Open the public MediMatch web app](https://medimatch-india-demo.onrender.com)** · [GitHub repository](https://github.com/Aditya-garg02/MediMatch)
+
+The cloud service runs on Render's free plan and is accessible independently of the developer's computer. A first visit after inactivity may take longer while the service wakes up. [Free hosting limits](https://render.com/docs/free)
+
 > Public hosting uses a free, synthetic-only portfolio mode. Explore the real public directory and built-in fictional assessments. Local development supports the full report-upload, authentication and history workflows. The project is educational and has not undergone independent clinical validation.
 
-![MediMatch workspace](docs/screenshots/01-overview.png)
+![MediMatch live public workspace](docs/screenshots/06-live-demo.png)
 
 ## Demo and features
 
@@ -23,7 +27,11 @@ The GitHub repository includes a free Render deployment configuration. The publi
 
 ## Screenshots
 
-The images were captured from the running local application using public facility searches and fictional inputs. The hosted portfolio mode clearly identifies itself and offers built-in sample assessments.
+These images were captured from the running public and local applications using public facility searches and fictional inputs. The hosted portfolio mode clearly identifies itself and offers built-in sample assessments.
+
+| Local full-stack workspace | Live fictional assessment |
+| --- | --- |
+| ![Local MediMatch workspace](docs/screenshots/01-overview.png) | ![Public sample assessment and specialist recommendation](docs/screenshots/07-live-assessment.png) |
 
 | Nearby care and PIN search | Nationwide specialist search |
 | --- | --- |
@@ -122,6 +130,8 @@ python deploy/smoke.py --expect-directory-data
 ```
 
 The evaluation fixtures and test suite verify software behavior and emergency routing. Their accuracy numbers do not establish clinical accuracy in real patients. See the [test plan](docs/phase-6-testing.md) and [assessment implementation](docs/assessment-and-inference-v2.md).
+
+The deployment was tested with 157 passing backend tests and frontend type-checking. The live check verified real public PIN and city searches, Panipat urology listings, both fictional assessment routes, and refusal of personal-data submission routes. [Live deployment verification](docs/public-deployment-check.txt)
 
 ## Safety, limitations and roadmap
 
